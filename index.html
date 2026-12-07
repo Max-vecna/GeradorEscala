@@ -1,0 +1,3415 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gerador de Escala</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<style>
+  :root {
+    color-scheme: dark;
+    --navy: #173553;
+    --navy-dark: #0f253b;
+    --navy-btn: #1d446b;
+    --navy-btn-hover: #255482;
+    --orange: #f0781b;
+    --orange-hover: #d9660f;
+    --bg: #0c1219;
+    --card: #141d27;
+    --surface: #0f1720;
+    --surface-hover: #192431;
+    --line: #273444;
+    --text: #e6edf5;
+    --muted: #94a3b8;
+    --danger: #f87171;
+    --danger-bg: rgba(239, 68, 68, 0.16);
+    --danger-hover: rgba(239, 68, 68, 0.26);
+    --edit: #60a5fa;
+    --edit-bg: rgba(59, 130, 246, 0.16);
+    --edit-hover: rgba(59, 130, 246, 0.26);
+    --success: #6ee7b7;
+    --success-bg: rgba(16, 185, 129, 0.16);
+    --excel: #15803d;
+    --excel-hover: #166534;
+    --warn-bg: rgba(245, 158, 11, 0.15);
+    --warn-border: rgba(245, 158, 11, 0.42);
+    --warn-text: #fcd34d;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+
+  /* Utilitário de Ícones Font Awesome */
+  .icon {
+    font-size: 15px;
+    line-height: 1;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+  }
+
+  .icon-sm {
+    font-size: 13.5px;
+  }
+
+  .icon-lg {
+    font-size: 19px;
+  }
+
+  /* Cabeçalho e Menu Principal */
+  header {
+    background: var(--navy);
+    color: #fff;
+    padding: 20px max(18px, calc((100% - 1180px) / 2)) 0;
+    box-shadow: 0 4px 16px rgba(15, 37, 59, 0.14);
+  }
+
+  .header-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 18px;
+  }
+
+  header h1 {
+    font-size: 22px;
+    font-weight: 800;
+    margin: 0 0 4px;
+    letter-spacing: -0.02em;
+  }
+
+  header p {
+    margin: 0;
+    color: #dce6ef;
+    font-size: 14px;
+  }
+
+  .db-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #e6f4ea;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+  }
+
+  .db-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #34d399;
+    box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.25);
+  }
+
+  nav.main-menu {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .menu-btn {
+    border: 0;
+    border-radius: 10px 10px 0 0;
+    padding: 12px 20px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.12);
+    color: #e4ecf3;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.18s ease, color 0.18s ease;
+  }
+
+  .menu-btn:hover {
+    background: rgba(255, 255, 255, 0.22);
+    color: #fff;
+  }
+
+  .menu-btn.active {
+    background: var(--bg);
+    color: #ffffff;
+  }
+
+  .menu-badge {
+    background: var(--orange);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+
+  .header-company-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 10px;
+    padding: 9px 14px;
+    margin-bottom: 14px;
+  }
+
+  .active-company-info {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 14px;
+    color: #fff;
+  }
+
+  .active-company-info strong {
+    font-size: 15px;
+    letter-spacing: 0.01em;
+  }
+
+  .btn-back-companies {
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.15s ease;
+  }
+
+  .btn-back-companies:hover {
+    background: rgba(255, 255, 255, 0.24);
+  }
+
+  /* Grid de Empresas (Tela Inicial) */
+  .companies-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 16px;
+    margin-top: 18px;
+  }
+
+  .company-card {
+    background: #18222e;
+    border: 1.5px solid #283647;
+    border-radius: 14px;
+    padding: 18px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
+  }
+
+  .company-card:hover {
+    border-color: var(--orange);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.36);
+    transform: translateY(-2px);
+  }
+
+  .company-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .company-card-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .company-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    background: rgba(240, 120, 27, 0.16);
+    color: #fb923c;
+    border: 1px solid rgba(240, 120, 27, 0.36);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .company-card-name {
+    font-size: 16px;
+    font-weight: 800;
+    color: #ffffff;
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .company-card-sub {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 2px 0 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .company-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+    font-weight: 700;
+    color: #fb923c;
+  }
+
+  .pix-cell-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 210px;
+  }
+
+  .pix-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .btn-copy-pix {
+    border: 1px solid #334155;
+    background: #1e293b;
+    color: #cbd5e1;
+    border-radius: 6px;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .btn-copy-pix:hover {
+    background: rgba(240, 120, 27, 0.2);
+    border-color: var(--orange);
+    color: #fb923c;
+  }
+
+  /* Layout Principal */
+  main {
+    max-width: 1180px;
+    margin: 24px auto 48px;
+    padding: 0 16px;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: minmax(320px, 1fr) minmax(320px, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  h2 {
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0 0 14px;
+    color: #f1f5f9;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  h2 .icon {
+    color: var(--orange);
+  }
+
+  .panel-head-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+
+  .panel-head-flex h2 {
+    margin: 0;
+  }
+
+  h3 {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 18px 0 9px;
+    color: #e2e8f0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin: 12px 0 5px;
+    color: var(--text);
+  }
+
+  input[type="text"],
+  input[type="tel"],
+  input[type="search"],
+  select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #2e3d4f;
+    border-radius: 8px;
+    font: inherit;
+    background: var(--surface);
+    color: var(--text);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .input-with-icon {
+    position: relative;
+  }
+
+  .input-with-icon .field-icon {
+    position: absolute;
+    left: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    pointer-events: none;
+  }
+
+  .input-with-icon input {
+    padding-left: 36px;
+  }
+
+  input[type="file"] {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px dashed #3a4c62;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 13px;
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  input[type="file"]:hover {
+    border-color: var(--orange);
+    background: var(--surface-hover);
+  }
+
+  input:focus,
+  select:focus {
+    outline: none;
+    border-color: var(--orange);
+    box-shadow: 0 0 0 3px rgba(240, 120, 27, 0.22);
+  }
+
+  input::placeholder {
+    color: #64748b;
+    opacity: 1;
+  }
+
+  select:disabled,
+  input:disabled {
+    background: #111922;
+    color: #64748b;
+    cursor: not-allowed;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .inline-form {
+    display: flex;
+    gap: 8px;
+    align-items: stretch;
+  }
+
+  .inline-form input,
+  .inline-form select {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .btn-plus-square {
+    width: 42px;
+    padding: 0;
+    flex-shrink: 0;
+  }
+
+  .help-warn {
+    color: var(--warn-text);
+    font-weight: 600;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  button.btn {
+    border: 0;
+    border-radius: 8px;
+    padding: 10px 15px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    background: var(--navy-btn);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    transition: background 0.15s ease, transform 0.08s ease;
+  }
+
+  button.btn:hover {
+    background: var(--navy-btn-hover);
+  }
+
+  button.btn.secondary {
+    background: #1e293b;
+    color: #e2e8f0;
+  }
+
+  button.btn.secondary:hover {
+    background: #29364a;
+  }
+
+  button.btn.orange {
+    background: var(--orange);
+    color: #fff;
+  }
+
+  button.btn.orange:hover {
+    background: var(--orange-hover);
+  }
+
+  button.btn.danger {
+    background: var(--danger-bg);
+    color: var(--danger);
+  }
+
+  button.btn.danger:hover {
+    background: var(--danger-hover);
+  }
+
+  button.btn.edit {
+    background: var(--edit-bg);
+    color: var(--edit);
+  }
+
+  button.btn.edit:hover {
+    background: var(--edit-hover);
+  }
+
+  button.btn.excel {
+    background: var(--excel);
+    color: #fff;
+  }
+
+  button.btn.excel:hover {
+    background: var(--excel-hover);
+  }
+
+  button.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  button.btn.sm {
+    padding: 6px 11px;
+    font-size: 12.5px;
+    border-radius: 7px;
+    gap: 5px;
+  }
+
+  /* Botões apenas com ícone para ações de tabela e ordenação */
+  button.btn-icon {
+    border: 1px solid transparent;
+    border-radius: 8px;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s ease, transform 0.08s ease, border-color 0.15s ease;
+  }
+
+  button.btn-icon:active,
+  button.btn:active {
+    transform: translateY(1px);
+  }
+
+  button.btn-icon.edit {
+    background: var(--edit-bg);
+    color: var(--edit);
+    border-color: rgba(59, 130, 246, 0.32);
+  }
+
+  button.btn-icon.edit:hover {
+    background: var(--edit-hover);
+    border-color: rgba(59, 130, 246, 0.48);
+  }
+
+  button.btn-icon.danger {
+    background: var(--danger-bg);
+    color: var(--danger);
+    border-color: rgba(239, 68, 68, 0.32);
+  }
+
+  button.btn-icon.danger:hover {
+    background: var(--danger-hover);
+    border-color: rgba(239, 68, 68, 0.48);
+  }
+
+  button.btn-icon.neutral {
+    background: #1e293b;
+    color: #e2e8f0;
+    border-color: #334155;
+    width: 30px;
+    height: 30px;
+  }
+
+  button.btn-icon.neutral:hover {
+    background: #29364a;
+  }
+
+  .table-actions-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .help {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 6px 0 0;
+  }
+
+  /* Alertas e Estados Vazios */
+  .callout-warn {
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-border);
+    color: var(--warn-text);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13px;
+    margin-top: 10px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .callout-warn-body {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .callout-info {
+    background: rgba(59, 130, 246, 0.14);
+    border: 1px solid rgba(59, 130, 246, 0.35);
+    color: #93c5fd;
+    border-radius: 10px;
+    padding: 14px;
+    font-size: 13.5px;
+    text-align: center;
+  }
+
+  .callout-success {
+    background: var(--success-bg);
+    border: 1px solid rgba(16, 185, 129, 0.36);
+    color: var(--success);
+    border-radius: 10px;
+    padding: 11px 14px;
+    font-size: 13px;
+    margin-top: 12px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .callout-error {
+    background: var(--danger-bg);
+    border: 1px solid rgba(239, 68, 68, 0.38);
+    color: #fca5a5;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13px;
+    margin-top: 12px;
+    line-height: 1.45;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .callout-fields {
+    background: var(--surface);
+    border: 1px solid #283a4f;
+    color: #cbd5e1;
+    border-radius: 10px;
+    padding: 11px 13px;
+    font-size: 13px;
+    margin: 10px 0 12px;
+  }
+
+  .callout-fields-head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+
+  .callout-fields ul {
+    margin: 6px 0 0;
+    padding-left: 18px;
+  }
+
+  .callout-fields li {
+    margin: 2px 0;
+  }
+
+  /* Modal de Alerta / Confirmação Personalizado */
+  .alert-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 10, 16, 0.72);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 1100;
+  }
+
+  .alert-dialog {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    max-width: 440px;
+    width: 100%;
+    padding: 22px;
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.5);
+    border-top: 5px solid #ef4444;
+  }
+
+  .alert-dialog h3 {
+    margin: 0 0 8px;
+    font-size: 17px;
+    color: var(--danger);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .alert-dialog p {
+    margin: 0 0 18px;
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  .alert-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  /* Modal de Importação de Excel */
+  .import-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 10, 16, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 1050;
+  }
+
+  .import-modal-backdrop.modal-stack-top {
+    z-index: 1070;
+  }
+
+  .import-modal {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    max-width: 780px;
+    width: 100%;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 24px 52px rgba(0, 0, 0, 0.55);
+    overflow: hidden;
+  }
+
+  .import-modal-header {
+    padding: 18px 22px;
+    background: var(--navy);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .import-modal-header h3 {
+    margin: 0;
+    color: #fff;
+    font-size: 17px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  .import-modal-close {
+    border: 0;
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s ease;
+  }
+
+  .import-modal-close:hover {
+    background: rgba(255, 255, 255, 0.26);
+  }
+
+  .import-modal-body {
+    padding: 20px 22px;
+    overflow-y: auto;
+    flex: 1;
+  }
+
+  .import-modal-footer {
+    padding: 14px 22px;
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .import-summary-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-top: 14px;
+    font-size: 13px;
+  }
+
+  .import-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .badge-stat {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .badge-stat.new {
+    background: var(--success-bg);
+    color: var(--success);
+    border: 1px solid rgba(16, 185, 129, 0.36);
+  }
+
+  .badge-stat.dup {
+    background: var(--warn-bg);
+    color: var(--warn-text);
+    border: 1px solid var(--warn-border);
+  }
+
+  .badge-stat.role {
+    background: rgba(59, 130, 246, 0.16);
+    color: #93c5fd;
+    border: 1px solid rgba(59, 130, 246, 0.36);
+  }
+
+  .import-preview-table-wrap {
+    max-height: 270px;
+    overflow: auto;
+    margin-top: 10px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+
+  .import-preview-table-wrap table {
+    min-width: 560px;
+    font-size: 13px;
+  }
+
+  .import-preview-table-wrap th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: 8px 10px;
+  }
+
+  .import-preview-table-wrap td {
+    padding: 7px 10px;
+  }
+
+  tr.row-dup td {
+    background: rgba(245, 158, 11, 0.14) !important;
+    color: #fde68a;
+  }
+
+  .new-role-mini {
+    display: inline-block;
+    margin-left: 5px;
+    background: rgba(59, 130, 246, 0.25);
+    color: #93c5fd;
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 999px;
+  }
+
+  /* Lista Vertical de Funções Salvas */
+  .func-list {
+    list-style: none;
+    margin: 14px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .func-list-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 8px 10px 8px 13px;
+    font-size: 13.5px;
+    font-weight: 600;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .func-list-item:hover {
+    background: var(--surface-hover);
+    border-color: #36475c;
+  }
+
+  .func-list-item-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .func-list-item-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Blocos Agrupados por Função */
+  .role-groups-container {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 16px;
+  }
+
+  .role-group-card {
+    border: 1px solid rgba(240, 120, 27, 0.45);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--card);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  }
+
+  .role-group-header {
+    background: var(--orange);
+    border-bottom: 1px solid var(--orange-hover);
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .role-group-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #ffffff;
+  }
+
+  .role-group-title .icon {
+    color: #ffffff;
+  }
+
+  .role-group-count {
+    background: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.38);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+  }
+
+  .role-group-card .table-wrap {
+    margin-top: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .select-group-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: #1a2533;
+    border: 1px solid #2b3a4d;
+    border-radius: 8px;
+    padding: 6px 10px;
+    margin-top: 6px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #e2e8f0;
+  }
+
+  .select-group-header:first-child {
+    margin-top: 0;
+  }
+
+  .select-group-toggle {
+    border: 0;
+    background: transparent;
+    color: #fb923c;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 6px;
+  }
+
+  .select-group-toggle:hover {
+    background: rgba(240, 120, 27, 0.16);
+  }
+
+  /* Tabela de Colaboradores */
+  .table-wrap {
+    overflow-x: auto;
+    margin-top: 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 540px;
+    font-size: 13.5px;
+  }
+
+  th {
+    background: #1a3a5c;
+    color: #f8fafc;
+    text-align: left;
+    padding: 10px 12px;
+    font-weight: 700;
+  }
+
+  td {
+    padding: 9px 12px;
+    border-top: 1px solid var(--line);
+    background: var(--card);
+    color: var(--text);
+    vertical-align: middle;
+  }
+
+  tr:nth-child(even) td {
+    background: #182330;
+  }
+
+  .role-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(240, 120, 27, 0.16);
+    color: #fb923c;
+    border: 1px solid rgba(240, 120, 27, 0.36);
+    font-weight: 700;
+    font-size: 12px;
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+
+  /* Lista de Seleção para Gerar Imagem */
+  .select-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 310px;
+    overflow-y: auto;
+    margin-top: 10px;
+    padding-right: 4px;
+  }
+
+  .select-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .select-item:hover {
+    border-color: var(--orange);
+    background: var(--surface-hover);
+  }
+
+  .select-item.checked {
+    border-color: #3b82f6;
+    background: #18283b;
+  }
+
+  .select-item-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .select-item input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--orange);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .select-item-info {
+    min-width: 0;
+  }
+
+  .select-item-name {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .select-item-meta {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* Pré-visualização Canvas */
+  #previewWrap {
+    position: sticky;
+    top: 16px;
+  }
+
+  .preview-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .preview-head h2 {
+    margin: 0;
+  }
+
+  canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+  }
+
+  /* Notificação Toast */
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  @media (max-width: 880px) {
+    .grid-2 {
+      grid-template-columns: 1fr;
+    }
+    #previewWrap {
+      position: static;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .row {
+      grid-template-columns: 1fr;
+    }
+    .panel {
+      padding: 15px;
+    }
+    .menu-btn {
+      flex: 1;
+      justify-content: center;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div>
+      <h1>Gerador de Escala</h1>
+      <p id="headerSubtitle">Selecione ou cadastre uma empresa para gerenciar colaboradores e gerar escalas.</p>
+    </div>
+    <div class="db-pill" id="dbStatusPill" title="Dados armazenados localmente no IndexedDB do navegador">
+      <span class="db-dot"></span>
+      <i class="fa-solid fa-database icon icon-sm" aria-hidden="true"></i>
+      <span id="dbStatusText">IndexedDB conectado</span>
+    </div>
+  </div>
+
+  <!-- Barra da Empresa Ativa (visível ao abrir uma empresa) -->
+  <div id="activeCompanyBar" class="header-company-bar hidden">
+    <div class="active-company-info">
+      <i class="fa-solid fa-building icon" style="color:#f0781b" aria-hidden="true"></i>
+      <span>Empresa selecionada: <strong id="activeCompanyName">—</strong></span>
+    </div>
+    <button type="button" class="btn-back-companies" id="btnVoltarEmpresas">
+      <i class="fa-solid fa-arrow-left icon icon-sm" aria-hidden="true"></i>
+      <span>Trocar empresa</span>
+    </button>
+  </div>
+
+  <!-- Menu Principal com 2 Botões (visível dentro da empresa) -->
+  <nav class="main-menu hidden" id="companyMainMenu" aria-label="Menu principal">
+    <button type="button" class="menu-btn active" id="btnMenuColab" data-tab="colaboradores">
+      <i class="fa-solid fa-users icon" aria-hidden="true"></i>
+      <span>1 - Lista de colaboradores</span>
+      <span class="menu-badge" id="badgeColab">0</span>
+    </button>
+    <button type="button" class="menu-btn" id="btnMenuGerar" data-tab="gerar">
+      <i class="fa-solid fa-image icon" aria-hidden="true"></i>
+      <span>2 - Gerar imagem</span>
+      <span class="menu-badge" id="badgeEscala">0</span>
+    </button>
+  </nav>
+</header>
+
+<main>
+  <!-- =========================================================
+       TELA INICIAL: CADASTRO E SELEÇÃO DE EMPRESAS
+       ========================================================= -->
+  <section id="view-empresas">
+    <div class="panel">
+      <div class="preview-head">
+        <h2>
+          <i class="fa-solid fa-building icon" aria-hidden="true"></i>
+          <span>Empresas cadastradas</span>
+        </h2>
+        <button type="button" class="btn orange" id="btnAbrirModalEmpresa">
+          <i class="fa-solid fa-plus icon icon-sm" aria-hidden="true"></i>
+          <span>Cadastrar nova empresa</span>
+        </button>
+      </div>
+
+      <p class="help" style="margin-top:0">Clique sobre uma empresa abaixo para abrir sua lista de colaboradores e gerar escalas.</p>
+
+      <div id="buscaEmpresaWrap" style="margin-top:14px; max-width:420px" class="hidden">
+        <div class="input-with-icon">
+          <i class="fa-solid fa-magnifying-glass icon icon-sm field-icon" aria-hidden="true"></i>
+          <input type="search" id="buscaEmpresa" placeholder="Buscar empresa por nome...">
+        </div>
+      </div>
+
+      <div id="emptyEmpresasBox" class="callout-info" style="margin-top:16px">
+        Nenhuma empresa cadastrada ainda. Clique em <strong>"Cadastrar nova empresa"</strong> acima para começar.
+      </div>
+
+      <div id="listaEmpresasGrid" class="companies-grid hidden"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       ABA 1: LISTA DE COLABORADORES (APENAS A LISTA VISÍVEL)
+       ========================================================= -->
+  <section id="view-colaboradores" class="hidden">
+    <!-- Lista de Colaboradores Cadastrados -->
+    <div class="panel">
+      <div class="preview-head">
+        <h2>
+          <i class="fa-solid fa-users icon" aria-hidden="true"></i>
+          <span>Colaboradores cadastrados</span>
+        </h2>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center">
+          <button type="button" class="btn sm" id="btnAbrirModalColab" title="Cadastrar um novo colaborador">
+            <i class="fa-solid fa-user-plus icon icon-sm" aria-hidden="true"></i>
+            <span>Adicionar novo colaborador</span>
+          </button>
+          <button type="button" class="btn excel sm" id="btnAbrirModalImportar" title="Carregar colaboradores de uma planilha Excel">
+            <i class="fa-solid fa-file-arrow-up icon icon-sm" aria-hidden="true"></i>
+            <span>Carregar Excel</span>
+          </button>
+          <button type="button" class="btn excel sm" id="btnExportarExcel" title="Baixar lista de colaboradores em Excel (.xlsx)">
+            <i class="fa-solid fa-file-excel icon icon-sm" aria-hidden="true"></i>
+            <span>Baixar Excel</span>
+          </button>
+          <button type="button" class="btn danger sm hidden" id="btnLimparTodosColab">
+            <i class="fa-solid fa-trash-can icon icon-sm" aria-hidden="true"></i>
+            <span>Limpar lista</span>
+          </button>
+          <button type="button" class="btn orange sm" id="btnIrParaImagem">
+            <span>Gerar imagem</span>
+            <i class="fa-solid fa-arrow-right icon icon-sm" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="buscaColab" style="margin-top:0">Buscar colaborador</label>
+          <div class="input-with-icon">
+            <i class="fa-solid fa-magnifying-glass icon icon-sm field-icon" aria-hidden="true"></i>
+            <input type="search" id="buscaColab" placeholder="Filtrar por nome ou CPF...">
+          </div>
+        </div>
+        <div>
+          <label for="filtroFuncaoColab" style="margin-top:0">Filtrar por função</label>
+          <select id="filtroFuncaoColab">
+            <option value="">Todas as funções</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="emptyColabBox" class="callout-info" style="margin-top:16px">
+        Nenhum colaborador cadastrado ainda. Clique em "Adicionar novo colaborador" ou "Carregar Excel" acima para começar.
+      </div>
+
+      <div id="listaColabGrupos" class="role-groups-container hidden"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       ABA 2: GERAR IMAGEM (SEM ADIÇÃO DE NOVOS CAMPOS)
+       ========================================================= -->
+  <section id="view-gerar" class="grid-2 hidden">
+    <div class="panel">
+      <h2>
+        <i class="fa-solid fa-sliders icon" aria-hidden="true"></i>
+        <span>Configurações da imagem</span>
+      </h2>
+
+      <label for="titulo">Título principal</label>
+      <input type="text" id="titulo" value="ESCALA - SEGUNDA-FEIRA">
+
+      <h3>
+        <i class="fa-solid fa-square-check icon icon-sm" aria-hidden="true"></i>
+        <span>Selecionar colaboradores para a escala</span>
+      </h3>
+      <p class="help" style="margin-top:0">Marque abaixo os colaboradores cadastrados que irão compor esta escala.</p>
+
+      <div class="row" style="margin-top:8px">
+        <div class="input-with-icon">
+          <i class="fa-solid fa-magnifying-glass icon icon-sm field-icon" aria-hidden="true"></i>
+          <input type="search" id="buscaEscala" placeholder="Buscar na lista...">
+        </div>
+        <select id="filtroFuncaoEscala">
+          <option value="">Todas as funções</option>
+        </select>
+      </div>
+
+      <div class="actions" style="margin-top:10px">
+        <button type="button" class="btn secondary sm" id="btnSelecionarTodos">
+          <i class="fa-solid fa-check-double icon icon-sm" aria-hidden="true"></i>
+          <span>Selecionar todos</span>
+        </button>
+        <button type="button" class="btn secondary sm" id="btnLimparSelecao">
+          <i class="fa-solid fa-xmark icon icon-sm" aria-hidden="true"></i>
+          <span>Limpar seleção</span>
+        </button>
+      </div>
+
+      <div id="avisoSemColabGerar" class="callout-info hidden" style="margin-top:12px">
+        Você ainda não possui colaboradores cadastrados.<br>
+        <button type="button" class="btn orange sm" id="btnVoltarParaColab" style="margin-top:8px">
+          <i class="fa-solid fa-user-plus icon icon-sm" aria-hidden="true"></i>
+          <span>Cadastrar ou carregar colaboradores</span>
+        </button>
+      </div>
+
+      <div id="listaSelecaoEscala" class="select-list"></div>
+
+      <div class="actions">
+        <button type="button" class="btn secondary" id="gerar">
+          <i class="fa-solid fa-arrows-rotate icon icon-sm" aria-hidden="true"></i>
+          <span>Atualizar prévia</span>
+        </button>
+      </div>
+      <p class="help" id="status" aria-live="polite">A prévia é atualizada automaticamente ao selecionar colaboradores.</p>
+    </div>
+
+    <div class="panel" id="previewWrap">
+      <div class="preview-head">
+        <h2>
+          <i class="fa-solid fa-eye icon" aria-hidden="true"></i>
+          <span>Pré-visualização</span>
+        </h2>
+        <button type="button" class="btn orange" id="baixarTopo">
+          <i class="fa-solid fa-download icon icon-sm" aria-hidden="true"></i>
+          <span>Baixar PNG</span>
+        </button>
+      </div>
+      <canvas id="canvas" width="1400" height="500"></canvas>
+      <p class="help">A imagem é baixada em alta resolução no formato PNG.</p>
+    </div>
+  </section>
+</main>
+
+<!-- Modal de Cadastrar / Editar Empresa (Apenas Nome) -->
+<div id="empresaModalBackdrop" class="import-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="formEmpresaTitulo">
+  <div class="import-modal" style="max-width: 440px;">
+    <div class="import-modal-header">
+      <h3 id="formEmpresaHeading">
+        <i class="fa-solid fa-building icon" aria-hidden="true"></i>
+        <span id="formEmpresaTitulo">Cadastrar nova empresa</span>
+      </h3>
+      <button type="button" class="import-modal-close" id="btnFecharModalEmpresa" title="Fechar" aria-label="Fechar modal de empresa">
+        <i class="fa-solid fa-xmark icon icon-sm" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <form id="formEmpresa" novalidate style="display:flex; flex-direction:column; flex:1; overflow:hidden;">
+      <div class="import-modal-body">
+        <input type="hidden" id="editEmpresaId" value="">
+
+        <label for="empresaNome" style="margin-top:0">Nome da empresa *</label>
+        <input type="text" id="empresaNome" placeholder="Ex: Nome da Empresa">
+      </div>
+
+      <div class="import-modal-footer">
+        <button type="button" class="btn secondary" id="btnCancelarEmpresa">
+          <i class="fa-solid fa-xmark icon icon-sm" aria-hidden="true"></i>
+          <span>Cancelar</span>
+        </button>
+        <button type="submit" class="btn orange" id="btnSalvarEmpresa">
+          <i class="fa-solid fa-floppy-disk icon icon-sm" aria-hidden="true"></i>
+          <span id="btnSalvarEmpresaTexto">Salvar empresa</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal de Adicionar / Editar Colaborador -->
+<div id="colabModalBackdrop" class="import-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="formColabTitulo">
+  <div class="import-modal" style="max-width: 520px;">
+    <div class="import-modal-header">
+      <h3 id="formColabHeading">
+        <i class="fa-solid fa-user-plus icon" aria-hidden="true"></i>
+        <span id="formColabTitulo">Adicionar novo colaborador</span>
+      </h3>
+      <button type="button" class="import-modal-close" id="btnFecharModalColab" title="Fechar" aria-label="Fechar modal de colaborador">
+        <i class="fa-solid fa-xmark icon icon-sm" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <form id="formColaborador" novalidate style="display:flex; flex-direction:column; flex:1; overflow:hidden;">
+      <div class="import-modal-body">
+        <input type="hidden" id="editColabId" value="">
+
+        <label for="colabFuncao" style="margin-top:0">Função *</label>
+        <div class="inline-form">
+          <select id="colabFuncao" disabled>
+            <option value="">Adicione uma função primeiro</option>
+          </select>
+          <button type="button" class="btn orange btn-plus-square" id="btnAbrirModalFuncoes" title="Adicionar ou gerenciar funções" aria-label="Adicionar ou gerenciar funções">
+            <i class="fa-solid fa-plus icon" aria-hidden="true"></i>
+          </button>
+        </div>
+        <p class="help" id="hintFuncaoSelect">Clique no botão "+" ao lado para adicionar ou listar funções.</p>
+
+        <label for="colabNome">Nome completo *</label>
+        <input type="text" id="colabNome" placeholder="Ex: João Silva">
+
+        <div class="row">
+          <div>
+            <label for="colabDoc">CPF</label>
+            <input type="text" id="colabDoc" inputmode="numeric" maxlength="14" placeholder="000.000.000-00">
+          </div>
+          <div>
+            <label for="colabTel">Telefone</label>
+            <input type="tel" id="colabTel" inputmode="tel" maxlength="15" placeholder="(11) 99999-9999">
+          </div>
+        </div>
+
+        <label for="colabPix">Chave PIX</label>
+        <input type="text" id="colabPix" placeholder="CPF, e-mail, telefone ou chave aleatória">
+      </div>
+
+      <div class="import-modal-footer">
+        <button type="button" class="btn secondary" id="btnCancelarEdicao">
+          <i class="fa-solid fa-xmark icon icon-sm" aria-hidden="true"></i>
+          <span>Cancelar</span>
+        </button>
+        <button type="submit" class="btn orange" id="btnSalvarColab">
+          <i class="fa-solid fa-floppy-disk icon icon-sm" aria-hidden="true"></i>
+          <span id="btnSalvarColabTexto">Salvar colaborador</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal de Funções -->
+<div id="funcoesModalBackdrop" class="import-modal-backdrop modal-stack-top hidden" role="dialog" aria-modal="true" aria-labelledby="funcoesModalTitle">
+  <div class="import-modal" style="max-width: 500px;">
+    <div class="import-modal-header">
+      <h3 id="funcoesModalTitle">
+        <i class="fa-solid fa-briefcase icon" aria-hidden="true"></i>
+        <span>Funções</span>
+      </h3>
+      <button type="button" class="import-modal-close" id="btnFecharModalFuncoes" title="Fechar" aria-label="Fechar modal de funções">
+        <i class="fa-solid fa-xmark icon icon-sm" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <div class="import-modal-body">
+      <p class="help" style="margin-top:0">Cadastre e salve as funções para selecionar ao adicionar novos colaboradores.</p>
+
+      <div id="alertaSemFuncao" class="callout-warn">
+        <i class="fa-solid fa-triangle-exclamation icon" style="margin-top:2px" aria-hidden="true"></i>
+        <div class="callout-warn-body">
+          <strong>Nenhuma função cadastrada.</strong>
+          <span>Adicione e salve pelo menos uma função abaixo para liberar a seleção ao cadastrar um colaborador.</span>
+        </div>
+      </div>
+
+      <label for="novaFuncaoInput">Nome da função</label>
+      <div class="inline-form">
+        <input type="text" id="novaFuncaoInput" placeholder="Ex: Conferente, Operador, Ajudante...">
+        <button type="button" class="btn orange" id="btnSalvarFuncao">
+          <i class="fa-solid fa-plus icon icon-sm" aria-hidden="true"></i>
+          <span>Salvar função</span>
+        </button>
+      </div>
+
+      <ul id="listaFuncoesList" class="func-list" aria-live="polite"></ul>
+    </div>
+
+    <div class="import-modal-footer">
+      <button type="button" class="btn" id="btnConcluirModalFuncoes">Concluir</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal de Carregamento de Lista do Excel -->
+<div id="importModalBackdrop" class="import-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="importModalTitle">
+  <div class="import-modal">
+    <div class="import-modal-header">
+      <h3 id="importModalTitle">
+        <i class="fa-solid fa-file-excel icon" aria-hidden="true"></i>
+        <span>Carregar lista do Excel</span>
+      </h3>
+      <button type="button" class="import-modal-close" id="btnFecharModalImportar" title="Fechar" aria-label="Fechar modal de carregamento">
+        <i class="fa-solid fa-xmark icon icon-sm" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <div class="import-modal-body">
+      <p class="help" style="margin-top:0">
+        Selecione um arquivo <strong>.xlsx</strong>, <strong>.xls</strong> ou <strong>.csv</strong>. O sistema verificará colaboradores repetidos e exibirá a prévia antes de salvar no <strong>IndexedDB</strong>.
+      </p>
+
+      <div class="callout-fields">
+        <div class="callout-fields-head">
+          <i class="fa-solid fa-circle-info icon icon-sm" aria-hidden="true"></i>
+          <strong>Campos obrigatórios na planilha:</strong>
+        </div>
+        <span>A primeira linha da planilha deve conter estas colunas:</span>
+        <ul>
+          <li><strong>Nome</strong> (obrigatório)</li>
+          <li><strong>Função</strong> (obrigatório)</li>
+          <li><strong>CPF</strong> ou <strong>Documento</strong> (obrigatório)</li>
+          <li><strong>Telefone</strong> (obrigatório)</li>
+          <li><strong>PIX</strong> (opcional)</li>
+        </ul>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:flex-end">
+        <div style="flex:1; min-width:240px">
+          <label for="arquivoExcel" style="margin-top:0">Selecionar planilha Excel ou CSV</label>
+          <input type="file" id="arquivoExcel" accept=".xlsx,.xls,.csv">
+        </div>
+        <button type="button" class="btn secondary sm" id="btnBaixarModeloExcel" style="height:40px">
+          <i class="fa-solid fa-download icon icon-sm" aria-hidden="true"></i>
+          <span>Baixar planilha modelo (.xlsx)</span>
+        </button>
+      </div>
+
+      <div id="erroImportacao" class="callout-error hidden" role="alert"></div>
+
+      <!-- Prévia da lista antes de finalizar carregamento -->
+      <div id="previewImportacaoWrap" class="hidden">
+        <div class="import-summary-bar">
+          <div class="import-badges" id="importSummaryBadges"></div>
+          <label style="margin:0; font-size:12.5px; font-weight:600; display:inline-flex; align-items:center; gap:6px; cursor:pointer">
+            <input type="checkbox" id="chkMarcarRepetidos" style="width:15px; height:15px; accent-color:var(--orange)">
+            <span>Atualizar colaboradores repetidos</span>
+          </label>
+        </div>
+
+        <div class="import-preview-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:36px; text-align:center">Car.</th>
+                <th>Status</th>
+                <th>Nome</th>
+                <th>Função</th>
+                <th>CPF</th>
+                <th>Telefone</th>
+                <th>PIX</th>
+              </tr>
+            </thead>
+            <tbody id="corpoPreviewImportacao"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="import-modal-footer">
+      <button type="button" class="btn secondary" id="btnCancelarImportacao">
+        <i class="fa-solid fa-xmark icon icon-sm" aria-hidden="true"></i>
+        <span>Cancelar</span>
+      </button>
+      <button type="button" class="btn orange" id="btnFinalizarImportacao" disabled>
+        <i class="fa-solid fa-check icon icon-sm" aria-hidden="true"></i>
+        <span>Finalizar carregamento</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal de Alerta / Confirmação Personalizado -->
+<div id="customAlertBackdrop" class="alert-backdrop hidden" role="alertdialog" aria-modal="true" aria-labelledby="customAlertTitle" aria-describedby="customAlertDesc">
+  <div class="alert-dialog">
+    <h3>
+      <i class="fa-solid fa-circle-exclamation icon icon-lg" aria-hidden="true"></i>
+      <span id="customAlertTitle">Aviso</span>
+    </h3>
+    <p id="customAlertDesc"></p>
+    <div class="alert-dialog-actions">
+      <button type="button" class="btn secondary hidden" id="btnCancelarAlerta">Cancelar</button>
+      <button type="button" class="btn orange" id="btnFecharAlerta">Entendi</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite">
+  <i class="fa-solid fa-check icon icon-sm" style="color:#34d399" aria-hidden="true"></i>
+  <span id="toastText"></span>
+</div>
+
+<script>
+  const $ = id => document.getElementById(id);
+
+  // Biblioteca de ícones Font Awesome para elementos dinâmicos
+  const ICONS = {
+    edit: `<i class="fa-solid fa-pen-to-square icon icon-sm" aria-hidden="true"></i>`,
+    trash: `<i class="fa-solid fa-trash-can icon icon-sm" aria-hidden="true"></i>`,
+    close: `<i class="fa-solid fa-xmark icon icon-sm" aria-hidden="true"></i>`,
+    tag: `<i class="fa-solid fa-tag icon" style="font-size:12px" aria-hidden="true"></i>`,
+    alert: `<i class="fa-solid fa-circle-exclamation icon" style="margin-top:1px" aria-hidden="true"></i>`,
+    checkCircle: `<i class="fa-solid fa-circle-check icon" style="margin-top:1px" aria-hidden="true"></i>`,
+    userPlus: `<i class="fa-solid fa-user-plus icon" aria-hidden="true"></i>`,
+    userEdit: `<i class="fa-solid fa-user-pen icon" aria-hidden="true"></i>`,
+    building: `<i class="fa-solid fa-building icon icon-lg" aria-hidden="true"></i>`,
+    arrowRight: `<i class="fa-solid fa-arrow-right icon icon-sm" aria-hidden="true"></i>`,
+    copy: `<i class="fa-solid fa-copy icon" style="font-size:13px" aria-hidden="true"></i>`
+  };
+
+  // =========================================================
+  // ESTADO GLOBAL E PERSISTÊNCIA NO INDEXEDDB
+  // =========================================================
+  const DB_NAME = 'BravusEscalasDB';
+  const DB_VERSION = 1;
+  const STORE_NAME = 'appState';
+  const DEFAULT_COR_TOPO = '#173553';
+  const DEFAULT_COR_TABELA = '#f0781b';
+
+  const state = {
+    empresas: [],
+    empresaAtivaId: null
+  };
+
+  function createEmptyCompany(nome) {
+    const cleanName = String(nome || 'Empresa').trim();
+    return {
+      id: generateId(),
+      nome: cleanName,
+      funcoes: [],
+      colaboradores: [],
+      selecionados: [],
+      config: {
+        titulo: `${cleanName.toUpperCase()} | ESCALA - SEGUNDA-FEIRA`
+      },
+      createdAt: Date.now()
+    };
+  }
+
+  function getActiveEmpresa() {
+    if (!state.empresaAtivaId) return null;
+    return state.empresas.find(e => e.id === state.empresaAtivaId) || null;
+  }
+
+  function openDB() {
+    return new Promise((resolve, reject) => {
+      if (!window.indexedDB) {
+        reject(new Error('IndexedDB não suportado neste navegador.'));
+        return;
+      }
+      const req = indexedDB.open(DB_NAME, DB_VERSION);
+      req.onupgradeneeded = e => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains(STORE_NAME)) {
+          db.createObjectStore(STORE_NAME, { keyPath: 'id' });
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  async function loadState() {
+    try {
+      const db = await openDB();
+      const record = await new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readonly');
+        const store = tx.objectStore(STORE_NAME);
+        const req = store.get('main');
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+      if (record) {
+        if (Array.isArray(record.empresas)) {
+          state.empresas = record.empresas.map(emp => ({
+            id: emp.id || generateId(),
+            nome: emp.nome || 'Empresa',
+            funcoes: Array.isArray(emp.funcoes) ? emp.funcoes : [],
+            colaboradores: Array.isArray(emp.colaboradores) ? emp.colaboradores : [],
+            selecionados: Array.isArray(emp.selecionados) ? emp.selecionados : [],
+            config: {
+              titulo: (emp.config && emp.config.titulo) || `${(emp.nome || 'ESCALA').toUpperCase()} | ESCALA - SEGUNDA-FEIRA`
+            },
+            createdAt: emp.createdAt || Date.now()
+          }));
+        } else if (
+          (Array.isArray(record.colaboradores) && record.colaboradores.length > 0) ||
+          (Array.isArray(record.funcoes) && record.funcoes.length > 0)
+        ) {
+          const migrated = createEmptyCompany('Empresa Padrão');
+          migrated.funcoes = Array.isArray(record.funcoes) ? record.funcoes : [];
+          migrated.colaboradores = Array.isArray(record.colaboradores) ? record.colaboradores : [];
+          migrated.selecionados = Array.isArray(record.selecionados) ? record.selecionados : [];
+          if (record.config && record.config.titulo) {
+            migrated.config.titulo = record.config.titulo;
+          }
+          state.empresas = [migrated];
+          await saveState();
+        }
+      }
+      $('dbStatusText').textContent = 'IndexedDB conectado';
+    } catch (err) {
+      console.warn('Falha ao ler IndexedDB:', err);
+      $('dbStatusText').textContent = 'Modo em memória';
+    }
+  }
+
+  async function saveState() {
+    const emp = getActiveEmpresa();
+    if (emp) {
+      emp.config = {
+        titulo: $('titulo').value
+      };
+    }
+    try {
+      const db = await openDB();
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        const store = tx.objectStore(STORE_NAME);
+        const req = store.put({
+          id: 'main',
+          empresas: state.empresas
+        });
+        req.onsuccess = () => resolve();
+        req.onerror = () => reject(req.error);
+      });
+      $('dbStatusText').textContent = 'Salvo no IndexedDB';
+    } catch (err) {
+      console.warn('Falha ao salvar no IndexedDB:', err);
+    }
+    updateBadges();
+  }
+
+  // =========================================================
+  // UTILITÁRIOS, MÁSCARAS E ALERTAS
+  // =========================================================
+  function generateId() {
+    return 'id_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function normalizeHeader(str) {
+    return String(str ?? '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/[^a-z0-9]/g, '');
+  }
+
+  function formatCPF(val) {
+    const digits = String(val ?? '').replace(/\D/g, '').slice(0, 11);
+    if (!digits) return '';
+    if (digits.length <= 3) return digits;
+    if (digits.length <= 6) return `${digits.slice(0, 3)}.${digits.slice(3)}`;
+    if (digits.length <= 9) return `${digits.slice(0, 3)}.${digits.slice(3, 6)}.${digits.slice(6)}`;
+    return `${digits.slice(0, 3)}.${digits.slice(3, 6)}.${digits.slice(6, 9)}-${digits.slice(9)}`;
+  }
+
+  function formatTelefone(val) {
+    const digits = String(val ?? '').replace(/\D/g, '').slice(0, 11);
+    if (!digits) return '';
+    if (digits.length <= 2) return `(${digits}`;
+    if (digits.length <= 6) return `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
+    if (digits.length <= 10) return `(${digits.slice(0, 2)}) ${digits.slice(2, 6)}-${digits.slice(6)}`;
+    return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
+  }
+
+  // Aplicação automática das máscaras ao digitar CPF e Telefone
+  $('colabDoc').addEventListener('input', e => {
+    e.target.value = formatCPF(e.target.value);
+  });
+
+  $('colabTel').addEventListener('input', e => {
+    e.target.value = formatTelefone(e.target.value);
+  });
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const toast = $('toast');
+    $('toastText').textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
+  }
+
+  function showAlertBox(title, message, options = {}) {
+    const backdrop = $('customAlertBackdrop');
+    const btnCancel = $('btnCancelarAlerta');
+    const btnOk = $('btnFecharAlerta');
+
+    $('customAlertTitle').textContent = title;
+    $('customAlertDesc').textContent = message;
+
+    if (options.confirmText && typeof options.onConfirm === 'function') {
+      btnCancel.classList.remove('hidden');
+      btnOk.textContent = options.confirmText;
+      btnOk.onclick = () => {
+        backdrop.classList.add('hidden');
+        options.onConfirm();
+      };
+      btnCancel.onclick = () => backdrop.classList.add('hidden');
+    } else {
+      btnCancel.classList.add('hidden');
+      btnOk.textContent = 'Entendi';
+      btnOk.onclick = () => backdrop.classList.add('hidden');
+    }
+
+    backdrop.classList.remove('hidden');
+  }
+
+  $('customAlertBackdrop').addEventListener('click', e => {
+    if (e.target === $('customAlertBackdrop')) {
+      $('customAlertBackdrop').classList.add('hidden');
+    }
+  });
+
+  function updateBadges() {
+    const emp = getActiveEmpresa();
+    if (!emp) {
+      $('badgeColab').textContent = '0';
+      $('badgeEscala').textContent = '0';
+      return;
+    }
+    $('badgeColab').textContent = emp.colaboradores.length;
+    const validSelected = emp.selecionados.filter(id =>
+      emp.colaboradores.some(c => c.id === id)
+    );
+    $('badgeEscala').textContent = validSelected.length;
+  }
+
+  function copyTextToClipboard(text) {
+    const temp = document.createElement('textarea');
+    temp.value = text;
+    temp.style.position = 'fixed';
+    temp.style.opacity = '0';
+    document.body.appendChild(temp);
+    temp.select();
+    try {
+      document.execCommand('copy');
+      showToast('Chave PIX copiada!');
+    } catch (err) {
+      showToast('Não foi possível copiar a chave PIX.');
+    }
+    document.body.removeChild(temp);
+  }
+
+  // =========================================================
+  // NAVEGAÇÃO: TELA DE EMPRESAS E ABAS DA EMPRESA ATIVA
+  // =========================================================
+  function showCompaniesScreen() {
+    state.empresaAtivaId = null;
+    $('view-empresas').classList.remove('hidden');
+    $('view-colaboradores').classList.add('hidden');
+    $('view-gerar').classList.add('hidden');
+    $('activeCompanyBar').classList.add('hidden');
+    $('companyMainMenu').classList.add('hidden');
+    $('headerSubtitle').textContent = 'Selecione ou cadastre uma empresa para gerenciar colaboradores e gerar escalas.';
+    renderEmpresas();
+  }
+
+  function openEmpresa(empresaId) {
+    const emp = state.empresas.find(e => e.id === empresaId);
+    if (!emp) return;
+
+    state.empresaAtivaId = emp.id;
+    $('activeCompanyName').textContent = emp.nome;
+    $('headerSubtitle').textContent = 'Cadastre ou importe sua lista de colaboradores e gere a imagem da escala pronta para compartilhar.';
+    $('activeCompanyBar').classList.remove('hidden');
+    $('companyMainMenu').classList.remove('hidden');
+    $('view-empresas').classList.add('hidden');
+
+    $('titulo').value = emp.config.titulo || `${emp.nome.toUpperCase()} | ESCALA - SEGUNDA-FEIRA`;
+    $('buscaColab').value = '';
+    $('filtroFuncaoColab').value = '';
+    $('buscaEscala').value = '';
+    $('filtroFuncaoEscala').value = '';
+
+    renderFuncoes();
+    renderColaboradores();
+    switchTab('colaboradores');
+  }
+
+  function switchTab(tab) {
+    if (!getActiveEmpresa()) {
+      showCompaniesScreen();
+      return;
+    }
+    const isColab = tab === 'colaboradores';
+    $('view-empresas').classList.add('hidden');
+    $('view-colaboradores').classList.toggle('hidden', !isColab);
+    $('view-gerar').classList.toggle('hidden', isColab);
+    $('btnMenuColab').classList.toggle('active', isColab);
+    $('btnMenuGerar').classList.toggle('active', !isColab);
+
+    if (!isColab) {
+      renderEscalaSelection();
+      renderCanvas();
+    }
+  }
+
+  $('btnVoltarEmpresas').onclick = showCompaniesScreen;
+  $('btnMenuColab').onclick = () => switchTab('colaboradores');
+  $('btnMenuGerar').onclick = () => switchTab('gerar');
+  $('btnIrParaImagem').onclick = () => switchTab('gerar');
+  $('btnVoltarParaColab').onclick = () => switchTab('colaboradores');
+
+  // =========================================================
+  // GERENCIAMENTO DE EMPRESAS (TELA INICIAL - APENAS NOME)
+  // =========================================================
+  function openEmpresaModal(empresa = null) {
+    if (empresa) {
+      $('editEmpresaId').value = empresa.id;
+      $('formEmpresaTitulo').textContent = 'Editar empresa';
+      $('btnSalvarEmpresaTexto').textContent = 'Atualizar empresa';
+      $('empresaNome').value = empresa.nome;
+    } else {
+      $('editEmpresaId').value = '';
+      $('formEmpresaTitulo').textContent = 'Cadastrar nova empresa';
+      $('btnSalvarEmpresaTexto').textContent = 'Salvar empresa';
+      $('empresaNome').value = '';
+    }
+    $('empresaModalBackdrop').classList.remove('hidden');
+    setTimeout(() => $('empresaNome').focus(), 40);
+  }
+
+  function closeEmpresaModal() {
+    $('empresaModalBackdrop').classList.add('hidden');
+    $('editEmpresaId').value = '';
+    $('empresaNome').value = '';
+  }
+
+  $('btnAbrirModalEmpresa').onclick = () => openEmpresaModal(null);
+  $('btnFecharModalEmpresa').onclick = closeEmpresaModal;
+  $('btnCancelarEmpresa').onclick = closeEmpresaModal;
+
+  $('empresaModalBackdrop').addEventListener('click', e => {
+    if (e.target === $('empresaModalBackdrop')) {
+      closeEmpresaModal();
+    }
+  });
+
+  $('formEmpresa').addEventListener('submit', async e => {
+    e.preventDefault();
+    const nome = $('empresaNome').value.trim();
+    const editId = $('editEmpresaId').value;
+
+    if (!nome) {
+      showToast('Informe o nome da empresa.');
+      $('empresaNome').focus();
+      return;
+    }
+
+    if (editId) {
+      const target = state.empresas.find(emp => emp.id === editId);
+      if (target) {
+        target.nome = nome;
+      }
+      await saveState();
+      closeEmpresaModal();
+      renderEmpresas();
+      showToast('Empresa atualizada!');
+    } else {
+      const nova = createEmptyCompany(nome);
+      state.empresas.push(nova);
+      await saveState();
+      closeEmpresaModal();
+      renderEmpresas();
+      showToast(`Empresa "${nome}" cadastrada!`);
+    }
+  });
+
+  function renderEmpresas() {
+    const total = state.empresas.length;
+    const query = $('buscaEmpresa').value.trim().toLowerCase();
+
+    $('buscaEmpresaWrap').classList.toggle('hidden', total < 2);
+
+    const filtered = state.empresas.filter(emp =>
+      !query || emp.nome.toLowerCase().includes(query)
+    );
+
+    const emptyBox = $('emptyEmpresasBox');
+    const grid = $('listaEmpresasGrid');
+
+    if (total === 0) {
+      emptyBox.innerHTML = 'Nenhuma empresa cadastrada ainda. Clique em <strong>"Cadastrar nova empresa"</strong> acima para começar.';
+      emptyBox.classList.remove('hidden');
+      grid.classList.add('hidden');
+      return;
+    }
+
+    if (filtered.length === 0) {
+      emptyBox.textContent = 'Nenhuma empresa encontrada com o nome buscado.';
+      emptyBox.classList.remove('hidden');
+      grid.classList.add('hidden');
+      return;
+    }
+
+    emptyBox.classList.add('hidden');
+    grid.classList.remove('hidden');
+    grid.innerHTML = '';
+
+    filtered.forEach(emp => {
+      const card = document.createElement('div');
+      card.className = 'company-card';
+      card.setAttribute('role', 'button');
+      card.setAttribute('tabindex', '0');
+      card.setAttribute('aria-label', `Abrir lista da empresa ${emp.nome}`);
+
+      const qtdColab = emp.colaboradores.length;
+
+      card.innerHTML = `
+        <div class="company-card-top">
+          <div class="company-card-title-wrap">
+            <div class="company-avatar">${ICONS.building}</div>
+            <div style="min-width:0">
+              <h3 class="company-card-name">${escapeHtml(emp.nome)}</h3>
+              <p class="company-card-sub">Clique para abrir a lista</p>
+            </div>
+          </div>
+          <div class="table-actions-group">
+            <button type="button" class="btn-icon edit" data-action="edit" title="Editar empresa" aria-label="Editar ${escapeHtml(emp.nome)}">
+              ${ICONS.edit}
+            </button>
+            <button type="button" class="btn-icon danger" data-action="delete" title="Excluir empresa" aria-label="Excluir ${escapeHtml(emp.nome)}">
+              ${ICONS.trash}
+            </button>
+          </div>
+        </div>
+
+        <div class="company-card-footer">
+          <span>Abrir lista de colaboradores</span>
+          ${ICONS.arrowRight}
+        </div>
+      `;
+
+      card.addEventListener('click', e => {
+        if (e.target.closest('button')) return;
+        openEmpresa(emp.id);
+      });
+
+      card.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openEmpresa(emp.id);
+        }
+      });
+
+      card.querySelector('[data-action="edit"]').addEventListener('click', e => {
+        e.stopPropagation();
+        openEmpresaModal(emp);
+      });
+
+      card.querySelector('[data-action="delete"]').addEventListener('click', e => {
+        e.stopPropagation();
+        showAlertBox(
+          'Excluir empresa',
+          `Tem certeza que deseja excluir a empresa "${emp.nome}" e todos os seus ${qtdColab} colaborador(es)?`,
+          {
+            confirmText: 'Sim, excluir',
+            onConfirm: async () => {
+              state.empresas = state.empresas.filter(item => item.id !== emp.id);
+              await saveState();
+              renderEmpresas();
+              showToast(`Empresa "${emp.nome}" excluída.`);
+            }
+          }
+        );
+      });
+
+      grid.appendChild(card);
+    });
+  }
+
+  $('buscaEmpresa').addEventListener('input', renderEmpresas);
+
+  // =========================================================
+  // GERENCIAMENTO DE FUNÇÕES (MODAL)
+  // =========================================================
+  function renderFuncoes() {
+    const emp = getActiveEmpresa();
+    if (!emp) return;
+
+    const hasFuncoes = emp.funcoes.length > 0;
+    $('alertaSemFuncao').classList.toggle('hidden', hasFuncoes);
+
+    const listWrap = $('listaFuncoesList');
+    listWrap.innerHTML = '';
+    emp.funcoes.forEach(fn => {
+      const li = document.createElement('li');
+      li.className = 'func-list-item';
+      li.innerHTML = `
+        <div class="func-list-item-left">
+          ${ICONS.tag}
+          <span class="func-list-item-name">${escapeHtml(fn)}</span>
+        </div>
+        <button type="button" class="btn-icon danger" style="width:28px;height:28px" title="Excluir função" aria-label="Excluir função ${escapeHtml(fn)}">${ICONS.trash}</button>
+      `;
+      li.querySelector('button').onclick = async () => {
+        emp.funcoes = emp.funcoes.filter(item => item !== fn);
+        await saveState();
+        renderFuncoes();
+        showToast(`Função "${fn}" removida.`);
+      };
+      listWrap.appendChild(li);
+    });
+
+    const selectColab = $('colabFuncao');
+    const currentSelected = selectColab.value;
+    selectColab.innerHTML = '';
+
+    if (!hasFuncoes) {
+      selectColab.disabled = true;
+      const opt = document.createElement('option');
+      opt.value = '';
+      opt.textContent = 'Adicione uma função primeiro';
+      selectColab.appendChild(opt);
+      $('hintFuncaoSelect').classList.add('help-warn');
+      $('hintFuncaoSelect').textContent = 'Nenhuma função cadastrada. Clique no botão "+" ao lado para adicionar.';
+    } else {
+      selectColab.disabled = false;
+      const placeholderOpt = document.createElement('option');
+      placeholderOpt.value = '';
+      placeholderOpt.textContent = 'Selecione a função...';
+      selectColab.appendChild(placeholderOpt);
+
+      emp.funcoes.forEach(fn => {
+        const opt = document.createElement('option');
+        opt.value = fn;
+        opt.textContent = fn;
+        selectColab.appendChild(opt);
+      });
+
+      if (currentSelected && emp.funcoes.includes(currentSelected)) {
+        selectColab.value = currentSelected;
+      } else if (emp.funcoes.length === 1) {
+        selectColab.value = emp.funcoes[0];
+      }
+
+      $('hintFuncaoSelect').classList.remove('help-warn');
+      $('hintFuncaoSelect').textContent = 'Clique no botão "+" ao lado para adicionar ou listar funções.';
+    }
+
+    const allRoleNames = [...new Set([
+      ...emp.funcoes,
+      ...emp.colaboradores.map(c => c.funcao).filter(Boolean)
+    ])];
+
+    ['filtroFuncaoColab', 'filtroFuncaoEscala'].forEach(selectId => {
+      const sel = $(selectId);
+      const prev = sel.value;
+      sel.innerHTML = '<option value="">Todas as funções</option>';
+      allRoleNames.forEach(fn => {
+        const opt = document.createElement('option');
+        opt.value = fn;
+        opt.textContent = fn;
+        sel.appendChild(opt);
+      });
+      if (prev && allRoleNames.includes(prev)) {
+        sel.value = prev;
+      }
+    });
+  }
+
+  function openFuncoesModal() {
+    renderFuncoes();
+    $('funcoesModalBackdrop').classList.remove('hidden');
+    setTimeout(() => $('novaFuncaoInput').focus(), 40);
+  }
+
+  function closeFuncoesModal() {
+    $('funcoesModalBackdrop').classList.add('hidden');
+    $('novaFuncaoInput').value = '';
+  }
+
+  $('btnAbrirModalFuncoes').onclick = openFuncoesModal;
+  $('btnFecharModalFuncoes').onclick = closeFuncoesModal;
+  $('btnConcluirModalFuncoes').onclick = closeFuncoesModal;
+
+  $('funcoesModalBackdrop').addEventListener('click', e => {
+    if (e.target === $('funcoesModalBackdrop')) {
+      closeFuncoesModal();
+    }
+  });
+
+  async function handleSalvarFuncao() {
+    const emp = getActiveEmpresa();
+    if (!emp) return;
+
+    const raw = $('novaFuncaoInput').value.trim();
+    if (!raw) {
+      showToast('Digite o nome da função antes de salvar.');
+      $('novaFuncaoInput').focus();
+      return;
+    }
+
+    const exists = emp.funcoes.some(f => f.toLowerCase() === raw.toLowerCase());
+    if (exists) {
+      showToast('Essa função já está cadastrada.');
+      $('novaFuncaoInput').focus();
+      return;
+    }
+
+    emp.funcoes.push(raw);
+    $('novaFuncaoInput').value = '';
+    await saveState();
+    renderFuncoes();
+    $('colabFuncao').value = raw;
+    showToast(`Função "${raw}" salva!`);
+  }
+
+  $('btnSalvarFuncao').onclick = handleSalvarFuncao;
+  $('novaFuncaoInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      handleSalvarFuncao();
+    }
+  });
+
+  // =========================================================
+  // CADASTRO, EDIÇÃO E LISTAGEM DE COLABORADORES (MODAL)
+  // =========================================================
+  function resetColabForm() {
+    const emp = getActiveEmpresa();
+    $('editColabId').value = '';
+    $('formColabHeading').innerHTML = `${ICONS.userPlus}<span id="formColabTitulo">Adicionar novo colaborador</span>`;
+    $('btnSalvarColabTexto').textContent = 'Salvar colaborador';
+    $('colabNome').value = '';
+    $('colabDoc').value = '';
+    $('colabTel').value = '';
+    $('colabPix').value = '';
+    if (emp && emp.funcoes.length === 1) {
+      $('colabFuncao').value = emp.funcoes[0];
+    } else {
+      $('colabFuncao').value = '';
+    }
+  }
+
+  function openColabModal(isEdit = false) {
+    const emp = getActiveEmpresa();
+    if (!emp) return;
+    renderFuncoes();
+    if (!isEdit) {
+      resetColabForm();
+    }
+    $('colabModalBackdrop').classList.remove('hidden');
+    setTimeout(() => {
+      if (emp.funcoes.length === 0) {
+        $('btnAbrirModalFuncoes').focus();
+      } else if ($('colabFuncao').value) {
+        $('colabNome').focus();
+      } else {
+        $('colabFuncao').focus();
+      }
+    }, 40);
+  }
+
+  function closeColabModal() {
+    $('colabModalBackdrop').classList.add('hidden');
+    resetColabForm();
+  }
+
+  $('btnAbrirModalColab').onclick = () => openColabModal(false);
+  $('btnFecharModalColab').onclick = closeColabModal;
+  $('btnCancelarEdicao').onclick = closeColabModal;
+
+  $('colabModalBackdrop').addEventListener('click', e => {
+    if (e.target === $('colabModalBackdrop')) {
+      closeColabModal();
+    }
+  });
+
+  $('formColaborador').addEventListener('submit', async e => {
+    e.preventDefault();
+    const emp = getActiveEmpresa();
+    if (!emp) return;
+
+    if (emp.funcoes.length === 0) {
+      showToast('Adicione e salve pelo menos uma função primeiro.');
+      openFuncoesModal();
+      return;
+    }
+
+    const funcao = $('colabFuncao').value.trim();
+    const nome = $('colabNome').value.trim();
+    const documento = formatCPF($('colabDoc').value);
+    const telefone = formatTelefone($('colabTel').value);
+    const pix = $('colabPix').value.trim();
+    const editId = $('editColabId').value;
+
+    if (!funcao) {
+      showToast('Selecione a função do colaborador.');
+      $('colabFuncao').focus();
+      return;
+    }
+
+    if (!nome) {
+      showToast('Informe o nome do colaborador.');
+      $('colabNome').focus();
+      return;
+    }
+
+    if (editId) {
+      const target = emp.colaboradores.find(c => c.id === editId);
+      if (target) {
+        target.funcao = funcao;
+        target.nome = nome;
+        target.documento = documento;
+        target.telefone = telefone;
+        target.pix = pix;
+      }
+      showToast('Colaborador atualizado!');
+    } else {
+      emp.colaboradores.push({
+        id: generateId(),
+        nome,
+        funcao,
+        documento,
+        telefone,
+        pix,
+        createdAt: Date.now()
+      });
+      showToast('Colaborador cadastrado no IndexedDB!');
+    }
+
+    await saveState();
+    closeColabModal();
+    renderColaboradores();
+  });
+
+  function startEditColab(colab) {
+    const emp = getActiveEmpresa();
+    if (!emp) return;
+
+    if (colab.funcao && !emp.funcoes.includes(colab.funcao)) {
+      emp.funcoes.push(colab.funcao);
+    }
+    renderFuncoes();
+
+    $('editColabId').value = colab.id;
+    $('formColabHeading').innerHTML = `${ICONS.userEdit}<span id="formColabTitulo">Editar colaborador</span>`;
+    $('btnSalvarColabTexto').textContent = 'Atualizar colaborador';
+
+    $('colabFuncao').value = colab.funcao;
+    $('colabNome').value = colab.nome;
+    $('colabDoc').value = formatCPF(colab.documento);
+    $('colabTel').value = formatTelefone(colab.telefone);
+    $('colabPix').value = colab.pix || '';
+
+    openColabModal(true);
+  }
+
+  function groupCollaboratorsByRole(list) {
+    const emp = getActiveEmpresa();
+    const map = new Map();
+
+    if (emp) {
+      emp.funcoes.forEach(fn => {
+        map.set(fn, []);
+      });
+    }
+
+    list.forEach(colab => {
+      const role = (colab.funcao || '').trim() || 'Sem função';
+      if (!map.has(role)) {
+        map.set(role, []);
+      }
+      map.get(role).push(colab);
+    });
+
+    const groups = [];
+    map.forEach((items, funcao) => {
+      if (items.length > 0) {
+        groups.push({ funcao, items });
+      }
+    });
+    return groups;
+  }
+
+  function renderColaboradores() {
+    const emp = getActiveEmpresa();
+    if (!emp) return;
+
+    const query = $('buscaColab').value.trim().toLowerCase();
+    const filterFn = $('filtroFuncaoColab').value;
+
+    const total = emp.colaboradores.length;
+    $('btnLimparTodosColab').classList.toggle('hidden', total === 0);
+
+    const filtered = emp.colaboradores.filter(c => {
+      const matchFn = !filterFn || c.funcao === filterFn;
+      const matchQuery = !query ||
+        c.nome.toLowerCase().includes(query) ||
+        c.documento.toLowerCase().includes(query) ||
+        c.telefone.toLowerCase().includes(query) ||
+        (c.pix && c.pix.toLowerCase().includes(query));
+      return matchFn && matchQuery;
+    });
+
+    const emptyBox = $('emptyColabBox');
+    const groupsContainer = $('listaColabGrupos');
+
+    if (total === 0) {
+      emptyBox.textContent = 'Nenhum colaborador cadastrado ainda. Clique em "Adicionar novo colaborador" ou "Carregar Excel" acima para começar.';
+      emptyBox.classList.remove('hidden');
+      groupsContainer.classList.add('hidden');
+      updateBadges();
+      return;
+    }
+
+    if (filtered.length === 0) {
+      emptyBox.textContent = 'Nenhum colaborador encontrado com os filtros aplicados.';
+      emptyBox.classList.remove('hidden');
+      groupsContainer.classList.add('hidden');
+      updateBadges();
+      return;
+    }
+
+    emptyBox.classList.add('hidden');
+    groupsContainer.classList.remove('hidden');
+    groupsContainer.innerHTML = '';
+
+    const grouped = groupCollaboratorsByRole(filtered);
+
+    grouped.forEach(group => {
+      const card = document.createElement('div');
+      card.className = 'role-group-card';
+
+      const qtdLabel = group.items.length === 1
+        ? '1 colaborador'
+        : `${group.items.length} colaboradores`;
+
+      card.innerHTML = `
+        <div class="role-group-header">
+          <div class="role-group-title">
+            ${ICONS.tag}
+            <span>${escapeHtml(group.funcao)}</span>
+          </div>
+          <span class="role-group-count">${qtdLabel}</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th style="width:155px">CPF</th>
+                <th style="width:160px">Telefone</th>
+                <th style="width:210px">PIX</th>
+                <th style="width:96px; text-align:center">Ações</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      `;
+
+      const tbody = card.querySelector('tbody');
+
+      group.items.forEach(colab => {
+        const pixVal = (colab.pix || '').trim();
+        const pixCellHtml = pixVal
+          ? `<div class="pix-cell-wrap"><span class="pix-text" title="${escapeHtml(pixVal)}">${escapeHtml(pixVal)}</span><button type="button" class="btn-copy-pix" data-action="copy-pix" title="Copiar chave PIX" aria-label="Copiar chave PIX de ${escapeHtml(colab.nome)}">${ICONS.copy}</button></div>`
+          : '—';
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${escapeHtml(colab.nome)}</strong></td>
+          <td>${escapeHtml(colab.documento || '—')}</td>
+          <td>${escapeHtml(colab.telefone || '—')}</td>
+          <td>${pixCellHtml}</td>
+          <td style="text-align:center">
+            <div class="table-actions-group">
+              <button type="button" class="btn-icon edit" data-action="edit" title="Editar colaborador" aria-label="Editar ${escapeHtml(colab.nome)}">
+                ${ICONS.edit}
+              </button>
+              <button type="button" class="btn-icon danger" data-action="delete" title="Excluir colaborador" aria-label="Excluir ${escapeHtml(colab.nome)}">
+                ${ICONS.trash}
+              </button>
+            </div>
+          </td>
+        `;
+
+        const copyBtn = tr.querySelector('[data-action="copy-pix"]');
+        if (copyBtn) {
+          copyBtn.onclick = () => copyTextToClipboard(pixVal);
+        }
+
+        tr.querySelector('[data-action="edit"]').onclick = () => startEditColab(colab);
+
+        tr.querySelector('[data-action="delete"]').onclick = async () => {
+          emp.colaboradores = emp.colaboradores.filter(item => item.id !== colab.id);
+          emp.selecionados = emp.selecionados.filter(id => id !== colab.id);
+          if ($('editColabId').value === colab.id) {
+            resetColabForm();
+          }
+          await saveState();
+          renderColaboradores();
+          showToast(`Colaborador "${colab.nome}" excluído.`);
+        };
+
+        tbody.appendChild(tr);
+      });
+
+      groupsContainer.appendChild(card);
+    });
+
+    updateBadges();
+  }
+
+  $('buscaColab').addEventListener('input', renderColaboradores);
+  $('filtroFuncaoColab').addEventListener('change', renderColaboradores);
+
+  $('btnLimparTodosColab').onclick = () => {
+    const emp = getActiveEmpresa();
+    if (!emp) return;
+
+    showAlertBox(
+      'Limpar lista de colaboradores',
+      `Tem certeza que deseja excluir todos os colaboradores cadastrados na empresa "${emp.nome}"? As funções salvas serão mantidas.`,
+      {
+        confirmText: 'Sim, limpar tudo',
+        onConfirm: async () => {
+          emp.colaboradores = [];
+          emp.selecionados = [];
+          resetColabForm();
+          await saveState();
+          renderColaboradores();
+          showToast('Lista de colaboradores limpa.');
+        }
+      }
+    );
+  };
+
+  // =========================================================
+  // BAIXAR E CARREGAR LISTA DO EXCEL
+  // =========================================================
+  $('btnExportarExcel').onclick = () => {
+    const emp = getActiveEmpresa();
+    if (!emp) return;
+
+    if (!window.XLSX) {
+      showAlertBox('Biblioteca indisponível', 'Não foi possível iniciar o gerador de Excel. Verifique sua conexão.');
+      return;
+    }
+    if (emp.colaboradores.length === 0) {
+      showAlertBox('Lista vazia', 'Não há colaboradores cadastrados para baixar em Excel.');
+      return;
+    }
+
+    const rows = [
+      ['Nome', 'Função', 'CPF', 'Telefone', 'PIX'],
+      ...emp.colaboradores.map(c => [
+        c.nome || '',
+        c.funcao || '',
+        c.documento || '',
+        c.telefone || '',
+        c.pix || ''
+      ])
+    ];
+
+    const ws = XLSX.utils.aoa_to_sheet(rows);
+    ws['!cols'] = [{ wch: 30 }, { wch: 20 }, { wch: 18 }, { wch: 18 }, { wch: 28 }];
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, 'Colaboradores');
+    const safeSlug = emp.nome.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'escala';
+    XLSX.writeFile(wb, `lista-colaboradores-${safeSlug}.xlsx`);
+    showToast(`Lista baixada com ${emp.colaboradores.length} colaborador(es)!`);
+  };
+
+  let stagedImportRows = [];
+
+  function resetImportModalState() {
+    stagedImportRows = [];
+    $('arquivoExcel').value = '';
+    $('erroImportacao').classList.add('hidden');
+    $('erroImportacao').innerHTML = '';
+    $('previewImportacaoWrap').classList.add('hidden');
+    $('corpoPreviewImportacao').innerHTML = '';
+    $('importSummaryBadges').innerHTML = '';
+    $('chkMarcarRepetidos').checked = false;
+    $('btnFinalizarImportacao').disabled = true;
+  }
+
+  function openImportModal() {
+    resetImportModalState();
+    $('importModalBackdrop').classList.remove('hidden');
+  }
+
+  function closeImportModal() {
+    $('importModalBackdrop').classList.add('hidden');
+    resetImportModalState();
+  }
+
+  $('btnAbrirModalImportar').onclick = openImportModal;
+  $('btnFecharModalImportar').onclick = closeImportModal;
+  $('btnCancelarImportacao').onclick = closeImportModal;
+
+  $('importModalBackdrop').addEventListener('click', e => {
+    if (e.target === $('importModalBackdrop')) {
+      closeImportModal();
+    }
+  });
+
+  function renderImportPreview() {
+    const tbody = $('corpoPreviewImportacao');
+    tbody.innerHTML = '';
+
+    const newCount = stagedImportRows.filter(r => r.status === 'new').length;
+    const dupCount = stagedImportRows.filter(r => r.status !== 'new').length;
+    const selectedCount = stagedImportRows.filter(r => r.selected).length;
+    const newRolesSet = new Set(
+      stagedImportRows
+        .filter(r => r.selected && r.isNewFuncao)
+        .map(r => r.funcao)
+    );
+
+    const badges = [`<span class="badge-stat new">${newCount} novo(s)</span>`];
+    if (dupCount > 0) {
+      badges.push(`<span class="badge-stat dup">${dupCount} repetido(s)</span>`);
+    }
+    if (newRolesSet.size > 0) {
+      badges.push(`<span class="badge-stat role">+${newRolesSet.size} nova(s) função(ões)</span>`);
+    }
+    $('importSummaryBadges').innerHTML = badges.join('');
+
+    stagedImportRows.forEach(item => {
+      const isDup = item.status !== 'new';
+      const tr = document.createElement('tr');
+      if (isDup) tr.className = 'row-dup';
+
+      let statusLabel = '<span class="badge-stat new" style="font-size:11px;padding:2px 7px">Novo</span>';
+      if (item.status === 'duplicate_db') {
+        statusLabel = '<span class="badge-stat dup" style="font-size:11px;padding:2px 7px">Repetido (já cadastrado)</span>';
+      } else if (item.status === 'duplicate_file') {
+        statusLabel = '<span class="badge-stat dup" style="font-size:11px;padding:2px 7px">Repetido na planilha</span>';
+      }
+
+      const roleBadge = item.isNewFuncao
+        ? '<span class="new-role-mini">Nova função</span>'
+        : '';
+
+      tr.innerHTML = `
+        <td style="text-align:center">
+          <input type="checkbox" ${item.selected ? 'checked' : ''} style="width:16px;height:16px;accent-color:var(--orange);cursor:pointer">
+        </td>
+        <td>${statusLabel}</td>
+        <td><strong>${escapeHtml(item.nome)}</strong></td>
+        <td>${escapeHtml(item.funcao)}${roleBadge}</td>
+        <td>${escapeHtml(item.documento || '—')}</td>
+        <td>${escapeHtml(item.telefone || '—')}</td>
+        <td>${escapeHtml(item.pix || '—')}</td>
+      `;
+
+      tr.querySelector('input[type="checkbox"]').addEventListener('change', e => {
+        item.selected = e.target.checked;
+        renderImportPreview();
+      });
+
+      tbody.appendChild(tr);
+    });
+
+    $('btnFinalizarImportacao').disabled = selectedCount === 0;
+  }
+
+  $('chkMarcarRepetidos').addEventListener('change', e => {
+    const check = e.target.checked;
+    stagedImportRows.forEach(item => {
+      if (item.status === 'duplicate_db') {
+        item.selected = check;
+      }
+    });
+    renderImportPreview();
+  });
+
+  $('btnBaixarModeloExcel').onclick = () => {
+    if (!window.XLSX) {
+      showAlertBox('Biblioteca indisponível', 'Não foi possível carregar o gerador de Excel. Verifique sua conexão.');
+      return;
+    }
+    const sampleData = [
+      ['Nome', 'Função', 'CPF', 'Telefone', 'PIX'],
+      ['João da Silva', 'Conferente', '123.456.789-00', '(11) 99999-1111', '123.456.789-00'],
+      ['Maria Oliveira', 'Operador', '234.567.890-11', '(11) 98888-2222', 'maria@email.com'],
+      ['Carlos Souza', 'Ajudante', '345.678.901-22', '(11) 97777-3333', '(11) 97777-3333']
+    ];
+    const ws = XLSX.utils.aoa_to_sheet(sampleData);
+    ws['!cols'] = [{ wch: 26 }, { wch: 18 }, { wch: 18 }, { wch: 18 }, { wch: 26 }];
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, 'Colaboradores');
+    XLSX.writeFile(wb, 'modelo-colaboradores.xlsx');
+    showToast('Planilha modelo baixada!');
+  };
+
+  $('arquivoExcel').addEventListener('change', async e => {
+    const file = e.target.files[0];
+    const emp = getActiveEmpresa();
+    if (!file || !emp) return;
+
+    const errorBox = $('erroImportacao');
+    const previewWrap = $('previewImportacaoWrap');
+    errorBox.classList.add('hidden');
+    previewWrap.classList.add('hidden');
+    stagedImportRows = [];
+    $('btnFinalizarImportacao').disabled = true;
+
+    try {
+      let rows = [];
+      const fileName = file.name.toLowerCase();
+
+      if (fileName.endsWith('.csv')) {
+        const text = await file.text();
+        rows = text
+          .split(/\r?\n/)
+          .map(line => line.split(/[;,\t]/).map(cell => cell.trim()));
+      } else {
+        if (!window.XLSX) {
+          throw new Error('Não foi possível carregar o leitor Excel. Verifique sua conexão com a internet.');
+        }
+        const buffer = await file.arrayBuffer();
+        const workbook = XLSX.read(buffer, { type: 'array', raw: false });
+        const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+        rows = XLSX.utils.sheet_to_json(firstSheet, { header: 1, defval: '' });
+      }
+
+      rows = rows.filter(r => Array.isArray(r) && r.some(cell => String(cell ?? '').trim() !== ''));
+
+      if (!rows.length) {
+        throw new Error('A planilha selecionada está vazia.');
+      }
+
+      const aliasNome = ['nome', 'nomecompleto', 'colaborador', 'funcionario', 'integrante'];
+      const aliasFuncao = ['funcao', 'cargo', 'setor', 'atividade', 'func'];
+      const aliasDoc = ['documento', 'cpf', 'doc'];
+      const aliasTel = ['telefone', 'celular', 'fone', 'whatsapp', 'tel', 'contato'];
+      const aliasPix = ['pix', 'chavepix'];
+      const allKnownHeaders = [...aliasNome, ...aliasFuncao, ...aliasDoc, ...aliasTel, ...aliasPix];
+
+      const headerIndex = rows.findIndex(r =>
+        r.some(cell => allKnownHeaders.includes(normalizeHeader(cell)))
+      );
+
+      let idxNome = -1;
+      let idxFuncao = -1;
+      let idxDoc = -1;
+      let idxTel = -1;
+      let idxPix = -1;
+
+      if (headerIndex >= 0) {
+        const headers = rows[headerIndex].map(normalizeHeader);
+        idxNome = headers.findIndex(h => aliasNome.includes(h));
+        idxFuncao = headers.findIndex(h => aliasFuncao.includes(h));
+        idxDoc = headers.findIndex(h => aliasDoc.includes(h));
+        idxTel = headers.findIndex(h => aliasTel.includes(h));
+        idxPix = headers.findIndex(h => aliasPix.includes(h));
+      }
+
+      const camposFaltando = [];
+      if (idxNome < 0) camposFaltando.push('Nome');
+      if (idxFuncao < 0) camposFaltando.push('Função');
+      if (idxDoc < 0) camposFaltando.push('CPF (ou Documento)');
+      if (idxTel < 0) camposFaltando.push('Telefone');
+
+      if (headerIndex < 0 || camposFaltando.length > 0) {
+        const detalheFaltando = headerIndex >= 0 && camposFaltando.length < 4
+          ? ` Coluna(s) ausente(s): ${camposFaltando.join(', ')}.`
+          : '';
+        const msgAlerta = `Atenção: A planilha carregada não tem os campos corretos! Ela deve conter as colunas: Nome, Função, CPF (ou Documento) e Telefone.${detalheFaltando}`;
+
+        errorBox.innerHTML = `
+          ${ICONS.alert}
+          <div>
+            <strong>Planilha inválida!</strong> A planilha carregada não possui os campos corretos. Verifique se a primeira linha contém: <strong>Nome</strong>, <strong>Função</strong>, <strong>CPF</strong> e <strong>Telefone</strong>.${detalheFaltando ? `<br><span>${escapeHtml(detalheFaltando.trim())}</span>` : ''}
+          </div>
+        `;
+        errorBox.classList.remove('hidden');
+        showAlertBox('Planilha com campos incorretos', msgAlerta);
+        return;
+      }
+
+      const dataRows = rows.slice(headerIndex + 1);
+      const seenFileCpfs = new Set();
+      const seenFileNames = new Set();
+
+      dataRows.forEach((r, idx) => {
+        const nomeRaw = String(r[idxNome] ?? '').trim();
+        const funcaoRaw = String(r[idxFuncao] ?? '').trim();
+        if (!nomeRaw) return;
+
+        const funcaoFinal = funcaoRaw || 'Geral';
+        const docRaw = String(r[idxDoc] ?? '').trim();
+        const telRaw = String(r[idxTel] ?? '').trim();
+        const pixRaw = idxPix >= 0 ? String(r[idxPix] ?? '').trim() : '';
+
+        const documento = formatCPF(docRaw) || docRaw;
+        const telefone = formatTelefone(telRaw) || telRaw;
+        const docDigits = documento.replace(/\D/g, '');
+        const normNameKey = nomeRaw.toLowerCase();
+
+        const isNewFuncao = !emp.funcoes.some(f => f.toLowerCase() === funcaoFinal.toLowerCase());
+
+        const existingInDb = emp.colaboradores.find(c => {
+          const existingDigits = c.documento.replace(/\D/g, '');
+          if (docDigits.length === 11 && existingDigits === docDigits) {
+            return true;
+          }
+          return c.nome.trim().toLowerCase() === normNameKey;
+        });
+
+        const isDupInFile =
+          (docDigits.length === 11 && seenFileCpfs.has(docDigits)) ||
+          seenFileNames.has(normNameKey);
+
+        if (docDigits.length === 11) seenFileCpfs.add(docDigits);
+        seenFileNames.add(normNameKey);
+
+        let status = 'new';
+        if (existingInDb) {
+          status = 'duplicate_db';
+        } else if (isDupInFile) {
+          status = 'duplicate_file';
+        }
+
+        stagedImportRows.push({
+          tempId: 'imp_' + idx + '_' + Date.now(),
+          nome: nomeRaw,
+          funcao: funcaoFinal,
+          isNewFuncao,
+          documento,
+          telefone,
+          pix: pixRaw,
+          status,
+          existingId: existingInDb ? existingInDb.id : null,
+          selected: status === 'new'
+        });
+      });
+
+      if (stagedImportRows.length === 0) {
+        throw new Error('Nenhum colaborador válido foi encontrado nas linhas da planilha.');
+      }
+
+      $('chkMarcarRepetidos').checked = false;
+      previewWrap.classList.remove('hidden');
+      renderImportPreview();
+    } catch (err) {
+      errorBox.innerHTML = `
+        ${ICONS.alert}
+        <div><strong>Erro ao carregar:</strong> ${escapeHtml(err.message)}</div>
+      `;
+      errorBox.classList.remove('hidden');
+      showAlertBox('Erro ao carregar a planilha', err.message);
+    } finally {
+      e.target.value = '';
+    }
+  });
+
+  $('btnFinalizarImportacao').onclick = async () => {
+    const emp = getActiveEmpresa();
+    if (!emp) return;
+
+    const toProcess = stagedImportRows.filter(item => item.selected);
+    if (toProcess.length === 0) {
+      showToast('Selecione pelo menos um colaborador para finalizar o carregamento.');
+      return;
+    }
+
+    let adicionados = 0;
+    let atualizados = 0;
+    let novasFuncoes = 0;
+
+    toProcess.forEach((item, idx) => {
+      if (item.funcao && !emp.funcoes.some(f => f.toLowerCase() === item.funcao.toLowerCase())) {
+        emp.funcoes.push(item.funcao);
+        novasFuncoes++;
+      }
+
+      if (item.status === 'duplicate_db' && item.existingId) {
+        const target = emp.colaboradores.find(c => c.id === item.existingId);
+        if (target) {
+          target.nome = item.nome;
+          target.funcao = item.funcao;
+          if (item.documento) target.documento = item.documento;
+          if (item.telefone) target.telefone = item.telefone;
+          if (item.pix) target.pix = item.pix;
+          atualizados++;
+          return;
+        }
+      }
+
+      emp.colaboradores.push({
+        id: generateId(),
+        nome: item.nome,
+        funcao: item.funcao,
+        documento: item.documento,
+        telefone: item.telefone,
+        pix: item.pix || '',
+        createdAt: Date.now() + idx
+      });
+      adicionados++;
+    });
+
+    await saveState();
+    renderFuncoes();
+    renderColaboradores();
+    closeImportModal();
+
+    const msgs = [];
+    if (adicionados > 0) msgs.push(`${adicionados} adicionado(s)`);
+    if (atualizados > 0) msgs.push(`${atualizados} atualizado(s)`);
+    if (novasFuncoes > 0) msgs.push(`${novasFuncoes} função(ões) salva(s)`);
+    showToast(`Carregamento concluído: ${msgs.join(', ')}!`);
+  };
+
+  // =========================================================
+  // ABA 2: SELEÇÃO E GERAÇÃO DA IMAGEM
+  // =========================================================
+  function toggleColabSelection(colabId, checked) {
+    const emp = getActiveEmpresa();
+    if (!emp) return;
+
+    if (checked) {
+      if (!emp.selecionados.includes(colabId)) {
+        emp.selecionados.push(colabId);
+      }
+    } else {
+      emp.selecionados = emp.selecionados.filter(id => id !== colabId);
+    }
+    saveState();
+    renderEscalaSelection();
+    renderCanvas();
+  }
+
+  function renderEscalaSelection() {
+    const emp = getActiveEmpresa();
+    if (!emp) return;
+
+    const query = $('buscaEscala').value.trim().toLowerCase();
+    const filterFn = $('filtroFuncaoEscala').value;
+    const hasColab = emp.colaboradores.length > 0;
+
+    $('avisoSemColabGerar').classList.toggle('hidden', hasColab);
+
+    const listWrap = $('listaSelecaoEscala');
+    listWrap.innerHTML = '';
+
+    const filtered = emp.colaboradores.filter(c => {
+      const matchFn = !filterFn || c.funcao === filterFn;
+      const matchQuery = !query ||
+        c.nome.toLowerCase().includes(query) ||
+        c.documento.toLowerCase().includes(query) ||
+        (c.pix && c.pix.toLowerCase().includes(query));
+      return matchFn && matchQuery;
+    });
+
+    const groupedSelection = groupCollaboratorsByRole(filtered);
+
+    groupedSelection.forEach(group => {
+      const allGroupSelected = group.items.every(c => emp.selecionados.includes(c.id));
+      const selectedInGroupCount = group.items.filter(c => emp.selecionados.includes(c.id)).length;
+
+      const groupHeader = document.createElement('div');
+      groupHeader.className = 'select-group-header';
+      groupHeader.innerHTML = `
+        <span style="display:inline-flex;align-items:center;gap:6px">
+          ${ICONS.tag}
+          <span>${escapeHtml(group.funcao)}</span>
+          <span style="color:var(--muted);font-weight:600">(${selectedInGroupCount}/${group.items.length})</span>
+        </span>
+        <button type="button" class="select-group-toggle">
+          ${allGroupSelected ? 'Desmarcar grupo' : 'Marcar grupo'}
+        </button>
+      `;
+
+      groupHeader.querySelector('button').onclick = () => {
+        if (allGroupSelected) {
+          const idsToRemove = new Set(group.items.map(c => c.id));
+          emp.selecionados = emp.selecionados.filter(id => !idsToRemove.has(id));
+        } else {
+          group.items.forEach(c => {
+            if (!emp.selecionados.includes(c.id)) {
+              emp.selecionados.push(c.id);
+            }
+          });
+        }
+        saveState();
+        renderEscalaSelection();
+        renderCanvas();
+      };
+
+      listWrap.appendChild(groupHeader);
+
+      group.items.forEach(colab => {
+        const isChecked = emp.selecionados.includes(colab.id);
+        const pixMeta = colab.pix ? ` • PIX: ${escapeHtml(colab.pix)}` : '';
+        const item = document.createElement('label');
+        item.className = 'select-item' + (isChecked ? ' checked' : '');
+        item.innerHTML = `
+          <div class="select-item-left">
+            <input type="checkbox" ${isChecked ? 'checked' : ''}>
+            <div class="select-item-info">
+              <div class="select-item-name">${escapeHtml(colab.nome)}</div>
+              <div class="select-item-meta">${escapeHtml(colab.documento || 'Sem CPF')} • ${escapeHtml(colab.telefone || 'Sem telefone')}${pixMeta}</div>
+            </div>
+          </div>
+          <span class="role-tag">${escapeHtml(colab.funcao)}</span>
+        `;
+
+        const checkbox = item.querySelector('input[type="checkbox"]');
+        checkbox.addEventListener('change', () => toggleColabSelection(colab.id, checkbox.checked));
+        listWrap.appendChild(item);
+      });
+    });
+  }
+
+  $('buscaEscala').addEventListener('input', renderEscalaSelection);
+  $('filtroFuncaoEscala').addEventListener('change', renderEscalaSelection);
+
+  $('btnSelecionarTodos').onclick = () => {
+    const emp = getActiveEmpresa();
+    if (!emp) return;
+
+    const query = $('buscaEscala').value.trim().toLowerCase();
+    const filterFn = $('filtroFuncaoEscala').value;
+
+    emp.colaboradores.forEach(c => {
+      const matchFn = !filterFn || c.funcao === filterFn;
+      const matchQuery = !query ||
+        c.nome.toLowerCase().includes(query) ||
+        c.documento.toLowerCase().includes(query) ||
+        (c.pix && c.pix.toLowerCase().includes(query));
+      if (matchFn && matchQuery && !emp.selecionados.includes(c.id)) {
+        emp.selecionados.push(c.id);
+      }
+    });
+    saveState();
+    renderEscalaSelection();
+    renderCanvas();
+  };
+
+  $('btnLimparSelecao').onclick = () => {
+    const emp = getActiveEmpresa();
+    if (!emp) return;
+
+    emp.selecionados = [];
+    saveState();
+    renderEscalaSelection();
+    renderCanvas();
+  };
+
+  // =========================================================
+  // RENDERIZAÇÃO DO CANVAS EM ALTA RESOLUÇÃO
+  // =========================================================
+  const canvas = $('canvas');
+  const ctx = canvas.getContext('2d');
+
+  function fitText(text, maxW, font) {
+    ctx.font = font;
+    let s = String(text ?? '');
+    while (ctx.measureText(s).width > maxW && s.length > 3) {
+      s = s.slice(0, -2) + '…';
+    }
+    return s;
+  }
+
+  function roundRect(x, y, w, h, r, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, r);
+    ctx.fill();
+  }
+
+  function drawTableBlock(rows, headers, x, y, rowH, colWidths, headerColor) {
+    const headerH = 66;
+    let xx = x;
+
+    // Cabeçalho da tabela
+    ctx.font = 'bold 22px Inter, Arial, sans-serif';
+    headers.forEach((h, i) => {
+      const cw = colWidths[i];
+      ctx.fillStyle = headerColor;
+      ctx.fillRect(xx, y, cw, headerH);
+      ctx.strokeStyle = '#c9ced3';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(xx, y, cw, headerH);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText(h, xx + (i === 0 ? 18 : 14), y + 41);
+      xx += cw;
+    });
+
+    // Linhas da tabela
+    rows.forEach((r, ri) => {
+      const yy = y + headerH + ri * rowH;
+      xx = x;
+      r.forEach((v, i) => {
+        const cw = colWidths[i];
+        ctx.fillStyle = ri % 2 === 0 ? '#f1f3f6' : '#ffffff';
+        ctx.fillRect(xx, yy, cw, rowH);
+        ctx.strokeStyle = '#c9ced3';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(xx, yy, cw, rowH);
+
+        const textStr = String(v ?? '');
+        const fs = i === 1 && textStr.length > 32 ? 19 : 21;
+        const font = i === 0 ? `bold ${fs}px Inter, Arial, sans-serif` : `${fs}px Inter, Arial, sans-serif`;
+        ctx.font = font;
+        ctx.fillStyle = '#26313d';
+        ctx.fillText(fitText(textStr, cw - 26, font), xx + (i === 0 ? 22 : 14), yy + rowH / 2 + 7);
+        xx += cw;
+      });
+    });
+
+    return y + headerH + rows.length * rowH;
+  }
+
+  function renderCanvas() {
+    const emp = getActiveEmpresa();
+    if (!emp) return;
+
+    const selectedColabs = emp.selecionados
+      .map(id => emp.colaboradores.find(c => c.id === id))
+      .filter(Boolean);
+
+    const title = $('titulo').value.trim() || 'ESCALA';
+    const corTopo = DEFAULT_COR_TOPO;
+    const corTabela = DEFAULT_COR_TABELA;
+
+    const margin = 52;
+    const titleH = 84;
+    const rowH = 56;
+    const headerH = 66;
+    const sectionBannerH = 58;
+    const blockGap = 24;
+    const widths = [74, 510, 290, 240, 320];
+    const tableHeaders = ['Nº', 'NOME', 'DOCUMENTO', 'TELEFONE', 'PIX'];
+    const totalW = widths.reduce((a, b) => a + b, 0);
+    const W = totalW + margin * 2;
+
+    // Agrupa por função mantendo a ordem de aparição
+    const groupsMap = new Map();
+    selectedColabs.forEach(c => {
+      const fn = c.funcao || 'Geral';
+      if (!groupsMap.has(fn)) groupsMap.set(fn, []);
+      groupsMap.get(fn).push(c);
+    });
+
+    const groups = [...groupsMap.entries()].map(([funcao, items]) => ({ funcao, items }));
+    const separateByRole = groups.length > 1;
+
+    let H = margin + titleH + 16;
+
+    if (groups.length === 0) {
+      H += headerH + rowH + margin;
+    } else if (!separateByRole) {
+      H += headerH + groups[0].items.length * rowH + margin;
+    } else {
+      groups.forEach((g, idx) => {
+        H += sectionBannerH + 6 + headerH + g.items.length * rowH;
+        if (idx < groups.length - 1) H += blockGap;
+      });
+      H += margin;
+    }
+
+    canvas.width = W;
+    canvas.height = H;
+
+    // Fundo branco
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, W, H);
+
+    // Barra de Título Principal
+    roundRect(margin, margin, totalW, titleH, 16, corTopo);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 38px Inter, Arial, sans-serif';
+    ctx.fillText(fitText(title, totalW - 56, 'bold 38px Inter, Arial, sans-serif'), margin + 28, margin + 54);
+
+    let y = margin + titleH + 16;
+
+    const buildRows = items => items.map((c, i) => [
+      String(i + 1),
+      c.nome,
+      c.documento,
+      c.telefone,
+      c.pix || '—'
+    ]);
+
+    if (groups.length === 0) {
+      const emptyRow = [['—', 'Nenhum colaborador selecionado', '—', '—', '—']];
+      drawTableBlock(
+        emptyRow,
+        tableHeaders,
+        margin,
+        y,
+        rowH,
+        widths,
+        corTabela
+      );
+      $('status').textContent = 'Selecione colaboradores na lista acima para visualizar a escala.';
+      return;
+    }
+
+    if (!separateByRole) {
+      const rows = buildRows(groups[0].items);
+      drawTableBlock(rows, tableHeaders, margin, y, rowH, widths, corTabela);
+      $('status').textContent = `Prévia atualizada: ${selectedColabs.length} colaborador(es) (${groups[0].funcao}).`;
+    } else {
+      groups.forEach((group, idx) => {
+        // Banner de título do bloco da função
+        roundRect(margin, y, totalW, sectionBannerH, 12, corTopo);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 26px Inter, Arial, sans-serif';
+        const bannerText = `${group.funcao.toUpperCase()} (${group.items.length})`;
+        ctx.fillText(fitText(bannerText, totalW - 44, 'bold 26px Inter, Arial, sans-serif'), margin + 22, y + 38);
+
+        y += sectionBannerH + 6;
+
+        const rows = buildRows(group.items);
+
+        y = drawTableBlock(rows, tableHeaders, margin, y, rowH, widths, corTabela);
+
+        if (idx < groups.length - 1) {
+          y += blockGap;
+        }
+      });
+
+      $('status').textContent = `Prévia atualizada: ${selectedColabs.length} colaborador(es) divididos em ${groups.length} blocos de função.`;
+    }
+  }
+
+  function downloadPNG() {
+    const emp = getActiveEmpresa();
+    renderCanvas();
+    const a = document.createElement('a');
+    const safeSlug = emp
+      ? (emp.nome.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'escala')
+      : 'escala';
+    a.download = `escala-${safeSlug}.png`;
+    a.href = canvas.toDataURL('image/png');
+    a.click();
+    showToast('Imagem PNG baixada com sucesso!');
+  }
+
+  $('gerar').onclick = () => {
+    renderCanvas();
+    showToast('Prévia atualizada!');
+  };
+
+  $('baixarTopo').onclick = downloadPNG;
+
+  $('titulo').addEventListener('input', () => {
+    saveState();
+    renderCanvas();
+  });
+
+  // =========================================================
+  // INICIALIZAÇÃO DA APLICAÇÃO
+  // =========================================================
+  window.addEventListener('DOMContentLoaded', async () => {
+    await loadState();
+    showCompaniesScreen();
+  });
+</script>
+</body>
+</html>
