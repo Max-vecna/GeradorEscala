@@ -44,13 +44,42 @@
     box-sizing: border-box;
   }
 
+  html,
   body {
+    height: 100%;
     margin: 0;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
     background: var(--bg);
     color: var(--text);
     font-family: 'Inter', Arial, Helvetica, sans-serif;
     font-size: 15px;
     line-height: 1.45;
+    overflow: hidden;
+  }
+
+  /* Barra de rolagem discreta */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: rgba(15, 23, 32, 0.6);
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #2c3c4f;
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3e536d;
   }
 
   /* Utilitário de Ícones Font Awesome */
@@ -76,8 +105,9 @@
   header {
     background: var(--navy);
     color: #fff;
-    padding: 20px max(18px, calc((100% - 1180px) / 2)) 18px;
-    box-shadow: 0 4px 16px rgba(15, 37, 59, 0.22);
+    box-shadow: 0 4px 16px rgba(15, 37, 59, 0.28);
+    flex-shrink: 0;
+    z-index: 10;
   }
 
   .header-top {
@@ -86,6 +116,7 @@
     justify-content: space-between;
     align-items: center;
     gap: 12px;
+    padding: 16px max(16px, calc((100% - 1148px) / 2));
   }
 
   header h1 {
@@ -137,11 +168,9 @@
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: 10px;
-    padding: 9px 14px;
-    margin-top: 14px;
+    background: rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    padding: 9px max(16px, calc((100% - 1148px) / 2));
   }
 
   .active-company-info {
@@ -177,12 +206,50 @@
     background: rgba(255, 255, 255, 0.24);
   }
 
+  /* Layout Principal com Rolagem Interna */
+  main {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 16px 16px 20px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  #view-empresas,
+  #view-colaboradores {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
   /* Grid de Empresas (Tela Inicial) */
   .companies-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    align-content: start;
     gap: 16px;
-    margin-top: 18px;
+    margin-top: 16px;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 4px;
   }
 
   .company-card {
@@ -195,13 +262,12 @@
     flex-direction: column;
     justify-content: space-between;
     gap: 14px;
-    transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
   }
 
   .company-card:hover {
     border-color: var(--orange);
     box-shadow: 0 10px 24px rgba(0, 0, 0, 0.36);
-    transform: translateY(-2px);
   }
 
   .company-card-top {
@@ -296,21 +362,6 @@
     color: #fb923c;
   }
 
-  /* Layout Principal */
-  main {
-    max-width: 1180px;
-    margin: 24px auto 48px;
-    padding: 0 16px;
-  }
-
-  .panel {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 20px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
-  }
-
   h2 {
     font-size: 17px;
     font-weight: 700;
@@ -348,7 +399,7 @@
   input[type="search"],
   select {
     width: 100%;
-    padding: 10px 12px;
+    padding: 9px 12px;
     border: 1px solid #2e3d4f;
     border-radius: 8px;
     font: inherit;
@@ -414,6 +465,7 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
+    flex-shrink: 0;
   }
 
   .inline-form {
@@ -534,10 +586,12 @@
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
-    padding-bottom: 14px;
-    margin-bottom: 14px;
+    gap: 10px;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
     border-bottom: 1px solid var(--line);
+    min-height: 50px;
+    flex-shrink: 0;
   }
 
   .colab-header-title {
@@ -581,8 +635,9 @@
     background: rgba(240, 120, 27, 0.11);
     border: 1px solid rgba(240, 120, 27, 0.38);
     border-radius: 10px;
-    padding: 10px 14px;
-    margin-bottom: 14px;
+    padding: 9px 14px;
+    margin-bottom: 12px;
+    flex-shrink: 0;
   }
 
   .selection-status {
@@ -601,16 +656,17 @@
     gap: 7px;
   }
 
-  /* Rodapé do Card de Colaboradores */
+  /* Rodapé Fixo do Card de Colaboradores */
   .colab-card-footer {
-    margin-top: 20px;
-    padding-top: 16px;
+    margin-top: 14px;
+    padding-top: 14px;
     border-top: 1px solid var(--line);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
+    flex-shrink: 0;
   }
 
   .colab-card-footer-hint {
@@ -672,6 +728,7 @@
     font-size: 12.5px;
     color: var(--muted);
     margin: 6px 0 0;
+    flex-shrink: 0;
   }
 
   /* Alertas e Estados Vazios */
@@ -702,6 +759,7 @@
     padding: 14px;
     font-size: 13.5px;
     text-align: center;
+    flex-shrink: 0;
   }
 
   .callout-error {
@@ -826,6 +884,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
+    flex-shrink: 0;
   }
 
   .import-modal-header h3 {
@@ -870,6 +929,7 @@
     align-items: center;
     gap: 10px;
     flex-wrap: wrap;
+    flex-shrink: 0;
   }
 
   .import-summary-bar {
@@ -1003,12 +1063,16 @@
     white-space: nowrap;
   }
 
-  /* Blocos Agrupados por Função */
+  /* Blocos Agrupados por Função com Rolagem Interna */
   .role-groups-container {
     display: flex;
     flex-direction: column;
-    gap: 18px;
-    margin-top: 16px;
+    gap: 16px;
+    margin-top: 14px;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 4px;
   }
 
   .role-group-card {
@@ -1017,6 +1081,7 @@
     overflow: hidden;
     background: var(--card);
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    flex-shrink: 0;
   }
 
   .role-group-header {
@@ -1165,8 +1230,9 @@
     justify-content: space-between;
     align-items: center;
     gap: 10px;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     flex-wrap: wrap;
+    flex-shrink: 0;
   }
 
   .preview-head h2 {
@@ -1219,11 +1285,14 @@
   }
 
   @media (max-width: 480px) {
+    main {
+      padding: 12px 10px 14px;
+    }
     .row {
       grid-template-columns: 1fr;
     }
     .panel {
-      padding: 15px;
+      padding: 14px;
     }
     .colab-card-footer {
       flex-direction: column;
@@ -1238,7 +1307,7 @@
 <body>
 
 <header>
-  <div class="header-top">
+  <div id="headerTopBar" class="header-top">
     <div>
       <h1>Gerador de Escala</h1>
       <p id="headerSubtitle">Selecione ou cadastre uma empresa para gerenciar colaboradores e gerar escalas.</p>
@@ -1282,14 +1351,14 @@
 
       <p class="help" style="margin-top:0">Clique sobre uma empresa abaixo para abrir sua lista de colaboradores e gerar escalas.</p>
 
-      <div id="buscaEmpresaWrap" style="margin-top:14px; max-width:420px" class="hidden">
+      <div id="buscaEmpresaWrap" style="margin-top:12px; max-width:420px; flex-shrink:0" class="hidden">
         <div class="input-with-icon">
           <i class="fa-solid fa-magnifying-glass icon icon-sm field-icon" aria-hidden="true"></i>
           <input type="search" id="buscaEmpresa" placeholder="Buscar empresa por nome...">
         </div>
       </div>
 
-      <div id="emptyEmpresasBox" class="callout-info" style="margin-top:16px">
+      <div id="emptyEmpresasBox" class="callout-info" style="margin-top:14px">
         Nenhuma empresa cadastrada ainda. Clique em <strong>"Cadastrar nova empresa"</strong> acima para começar.
       </div>
 
@@ -1390,7 +1459,7 @@
         </div>
       </div>
 
-      <div id="emptyColabBox" class="callout-info" style="margin-top:16px">
+      <div id="emptyColabBox" class="callout-info" style="margin-top:14px">
         Nenhum colaborador cadastrado ainda. Clique em "Novo colaborador" ou "Carregar Excel" acima para começar.
       </div>
 
@@ -1974,6 +2043,7 @@
   function showCompaniesScreen() {
     state.empresaAtivaId = null;
     state.isSelectionMode = false;
+    $('headerTopBar').classList.remove('hidden');
     $('btnVoltarEmpresas').classList.remove('hidden');
     $('view-empresas').classList.remove('hidden');
     $('view-colaboradores').classList.add('hidden');
@@ -1990,6 +2060,7 @@
     state.isSelectionMode = false;
     emp.selecionados = [];
 
+    $('headerTopBar').classList.add('hidden');
     $('activeCompanyName').textContent = emp.nome;
     $('headerSubtitle').textContent = 'Gerencie sua lista de colaboradores, selecione os integrantes e gere a imagem da escala.';
     $('activeCompanyBar').classList.remove('hidden');
