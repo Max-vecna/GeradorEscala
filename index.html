@@ -72,12 +72,12 @@
     font-size: 19px;
   }
 
-  /* Cabeçalho e Menu Principal */
+  /* Cabeçalho */
   header {
     background: var(--navy);
     color: #fff;
-    padding: 20px max(18px, calc((100% - 1180px) / 2)) 0;
-    box-shadow: 0 4px 16px rgba(15, 37, 59, 0.14);
+    padding: 20px max(18px, calc((100% - 1180px) / 2)) 18px;
+    box-shadow: 0 4px 16px rgba(15, 37, 59, 0.22);
   }
 
   .header-top {
@@ -86,7 +86,6 @@
     justify-content: space-between;
     align-items: center;
     gap: 12px;
-    padding-bottom: 18px;
   }
 
   header h1 {
@@ -123,38 +122,6 @@
     box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.25);
   }
 
-  nav.main-menu {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-
-  .menu-btn {
-    border: 0;
-    border-radius: 10px 10px 0 0;
-    padding: 12px 20px;
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-    background: rgba(255, 255, 255, 0.12);
-    color: #e4ecf3;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    transition: background 0.18s ease, color 0.18s ease;
-  }
-
-  .menu-btn:hover {
-    background: rgba(255, 255, 255, 0.22);
-    color: #fff;
-  }
-
-  .menu-btn.active {
-    background: var(--bg);
-    color: #ffffff;
-  }
-
   .menu-badge {
     background: var(--orange);
     color: #fff;
@@ -174,7 +141,7 @@
     border: 1px solid rgba(255, 255, 255, 0.16);
     border-radius: 10px;
     padding: 9px 14px;
-    margin-bottom: 14px;
+    margin-top: 14px;
   }
 
   .active-company-info {
@@ -336,19 +303,6 @@
     padding: 0 16px;
   }
 
-  .grid-2 {
-    display: grid;
-    grid-template-columns: minmax(320px, 1fr) minmax(320px, 1fr);
-    gap: 20px;
-    align-items: start;
-  }
-
-  .stack {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-
   .panel {
     background: var(--card);
     border: 1px solid var(--line);
@@ -369,19 +323,6 @@
 
   h2 .icon {
     color: var(--orange);
-  }
-
-  .panel-head-flex {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 14px;
-    flex-wrap: wrap;
-  }
-
-  .panel-head-flex h2 {
-    margin: 0;
   }
 
   h3 {
@@ -529,6 +470,7 @@
   button.btn.secondary {
     background: #1e293b;
     color: #e2e8f0;
+    border: 1px solid #2e3d4f;
   }
 
   button.btn.secondary:hover {
@@ -547,6 +489,7 @@
   button.btn.danger {
     background: var(--danger-bg);
     color: var(--danger);
+    border: 1px solid rgba(239, 68, 68, 0.28);
   }
 
   button.btn.danger:hover {
@@ -572,19 +515,113 @@
   }
 
   button.btn:disabled {
-    opacity: 0.5;
+    opacity: 0.45;
     cursor: not-allowed;
     transform: none;
   }
 
   button.btn.sm {
-    padding: 6px 11px;
-    font-size: 12.5px;
-    border-radius: 7px;
-    gap: 5px;
+    padding: 7px 12px;
+    font-size: 13px;
+    border-radius: 8px;
+    gap: 6px;
+    height: 36px;
   }
 
-  /* Botões apenas com ícone para ações de tabela e ordenação */
+  /* Barra de Ações Estruturada da Lista de Colaboradores */
+  .colab-header-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .colab-header-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .colab-header-title h2 {
+    margin: 0;
+  }
+
+  .colab-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .toolbar-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .toolbar-divider {
+    width: 1px;
+    height: 24px;
+    background: var(--line);
+    margin: 0 2px;
+  }
+
+  /* Barra Contextual de Seleção */
+  .selection-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(240, 120, 27, 0.11);
+    border: 1px solid rgba(240, 120, 27, 0.38);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+  }
+
+  .selection-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #fdba74;
+  }
+
+  .selection-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+  }
+
+  /* Rodapé do Card de Colaboradores */
+  .colab-card-footer {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .colab-card-footer-hint {
+    font-size: 13px;
+    color: var(--muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* Botões apenas com ícone para ações de tabela */
   button.btn-icon {
     border: 1px solid transparent;
     border-radius: 8px;
@@ -623,18 +660,6 @@
   button.btn-icon.danger:hover {
     background: var(--danger-hover);
     border-color: rgba(239, 68, 68, 0.48);
-  }
-
-  button.btn-icon.neutral {
-    background: #1e293b;
-    color: #e2e8f0;
-    border-color: #334155;
-    width: 30px;
-    height: 30px;
-  }
-
-  button.btn-icon.neutral:hover {
-    background: #29364a;
   }
 
   .table-actions-group {
@@ -677,19 +702,6 @@
     padding: 14px;
     font-size: 13.5px;
     text-align: center;
-  }
-
-  .callout-success {
-    background: var(--success-bg);
-    border: 1px solid rgba(16, 185, 129, 0.36);
-    color: var(--success);
-    border-radius: 10px;
-    padding: 11px 14px;
-    font-size: 13px;
-    margin-top: 12px;
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
   }
 
   .callout-error {
@@ -777,7 +789,7 @@
     gap: 8px;
   }
 
-  /* Modal de Importação de Excel */
+  /* Modais Gerais */
   .import-modal-backdrop {
     position: fixed;
     inset: 0;
@@ -807,7 +819,7 @@
   }
 
   .import-modal-header {
-    padding: 18px 22px;
+    padding: 16px 22px;
     background: var(--navy);
     color: #fff;
     display: flex;
@@ -1031,6 +1043,12 @@
     color: #ffffff;
   }
 
+  .role-group-header-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
   .role-group-count {
     background: rgba(255, 255, 255, 0.22);
     color: #ffffff;
@@ -1041,45 +1059,30 @@
     border-radius: 999px;
   }
 
-  .role-group-card .table-wrap {
-    margin-top: 0;
-    border: 0;
-    border-radius: 0;
-  }
-
-  .select-group-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    background: #1a2533;
-    border: 1px solid #2b3a4d;
-    border-radius: 8px;
-    padding: 6px 10px;
-    margin-top: 6px;
-    font-size: 12.5px;
-    font-weight: 700;
-    color: #e2e8f0;
-  }
-
-  .select-group-header:first-child {
-    margin-top: 0;
-  }
-
-  .select-group-toggle {
-    border: 0;
-    background: transparent;
-    color: #fb923c;
+  .btn-group-select {
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    background: rgba(15, 37, 59, 0.35);
+    color: #ffffff;
+    border-radius: 999px;
+    padding: 3px 11px;
     font-family: inherit;
     font-size: 12px;
     font-weight: 700;
     cursor: pointer;
-    padding: 2px 6px;
-    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: background 0.15s ease;
   }
 
-  .select-group-toggle:hover {
-    background: rgba(240, 120, 27, 0.16);
+  .btn-group-select:hover {
+    background: rgba(15, 37, 59, 0.6);
+  }
+
+  .role-group-card .table-wrap {
+    margin-top: 0;
+    border: 0;
+    border-radius: 0;
   }
 
   /* Tabela de Colaboradores */
@@ -1117,90 +1120,44 @@
     background: #182330;
   }
 
-  .role-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    background: rgba(240, 120, 27, 0.16);
-    color: #fb923c;
-    border: 1px solid rgba(240, 120, 27, 0.36);
-    font-weight: 700;
-    font-size: 12px;
-    padding: 2px 9px;
-    border-radius: 999px;
-  }
-
-  /* Lista de Seleção para Gerar Imagem */
-  .select-list {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    max-height: 310px;
-    overflow-y: auto;
-    margin-top: 10px;
-    padding-right: 4px;
-  }
-
-  .select-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 10px 12px;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    background: var(--surface);
+  tr.selectable-row {
     cursor: pointer;
-    transition: border-color 0.15s ease, background 0.15s ease;
+    transition: background 0.12s ease;
   }
 
-  .select-item:hover {
-    border-color: var(--orange);
-    background: var(--surface-hover);
+  tr.selectable-row:hover td {
+    background: #1d2d40;
   }
 
-  .select-item.checked {
-    border-color: #3b82f6;
-    background: #18283b;
+  tr.row-selected td {
+    background: rgba(59, 130, 246, 0.18) !important;
   }
 
-  .select-item-left {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-width: 0;
-  }
-
-  .select-item input[type="checkbox"] {
+  .row-checkbox {
     width: 18px;
     height: 18px;
     accent-color: var(--orange);
     cursor: pointer;
-    flex-shrink: 0;
+    vertical-align: middle;
   }
 
-  .select-item-info {
-    min-width: 0;
+  /* Pré-visualização Canvas no Modal */
+  .preview-canvas-wrap {
+    margin-top: 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px;
+    background: #0b1118;
+    max-height: 52vh;
+    overflow: auto;
   }
 
-  .select-item-name {
-    font-weight: 700;
-    font-size: 14px;
-    color: var(--text);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .select-item-meta {
-    font-size: 12px;
-    color: var(--muted);
-  }
-
-  /* Pré-visualização Canvas */
-  #previewWrap {
-    position: sticky;
-    top: 16px;
+  canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    background: #fff;
   }
 
   .preview-head {
@@ -1214,15 +1171,6 @@
 
   .preview-head h2 {
     margin: 0;
-  }
-
-  canvas {
-    display: block;
-    width: 100%;
-    height: auto;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    background: #fff;
   }
 
   /* Notificação Toast */
@@ -1245,6 +1193,7 @@
     transform: translateY(10px);
     pointer-events: none;
     transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 1200;
   }
 
   .toast.show {
@@ -1256,12 +1205,16 @@
     display: none !important;
   }
 
-  @media (max-width: 880px) {
-    .grid-2 {
-      grid-template-columns: 1fr;
+  @media (max-width: 720px) {
+    .toolbar-divider {
+      display: none;
     }
-    #previewWrap {
-      position: static;
+    .colab-header-bar {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .colab-toolbar {
+      justify-content: flex-start;
     }
   }
 
@@ -1272,9 +1225,12 @@
     .panel {
       padding: 15px;
     }
-    .menu-btn {
-      flex: 1;
-      justify-content: center;
+    .colab-card-footer {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .colab-card-footer button {
+      width: 100%;
     }
   }
 </style>
@@ -1305,20 +1261,6 @@
       <span>Trocar empresa</span>
     </button>
   </div>
-
-  <!-- Menu Principal com 2 Botões (visível dentro da empresa) -->
-  <nav class="main-menu hidden" id="companyMainMenu" aria-label="Menu principal">
-    <button type="button" class="menu-btn active" id="btnMenuColab" data-tab="colaboradores">
-      <i class="fa-solid fa-users icon" aria-hidden="true"></i>
-      <span>1 - Lista de colaboradores</span>
-      <span class="menu-badge" id="badgeColab">0</span>
-    </button>
-    <button type="button" class="menu-btn" id="btnMenuGerar" data-tab="gerar">
-      <i class="fa-solid fa-image icon" aria-hidden="true"></i>
-      <span>2 - Gerar imagem</span>
-      <span class="menu-badge" id="badgeEscala">0</span>
-    </button>
-  </nav>
 </header>
 
 <main>
@@ -1356,46 +1298,88 @@
   </section>
 
   <!-- =========================================================
-       ABA 1: LISTA DE COLABORADORES (APENAS A LISTA VISÍVEL)
+       TELA DA EMPRESA: LISTA DE COLABORADORES E SELEÇÃO PARA IMAGEM
        ========================================================= -->
   <section id="view-colaboradores" class="hidden">
-    <!-- Lista de Colaboradores Cadastrados -->
     <div class="panel">
-      <div class="preview-head">
-        <h2>
-          <i class="fa-solid fa-users icon" aria-hidden="true"></i>
-          <span>Colaboradores cadastrados</span>
-        </h2>
-        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center">
-          <button type="button" class="btn sm" id="btnAbrirModalColab" title="Cadastrar um novo colaborador">
-            <i class="fa-solid fa-user-plus icon icon-sm" aria-hidden="true"></i>
-            <span>Adicionar novo colaborador</span>
+      <!-- Cabeçalho e Barra de Ações Agrupada -->
+      <div class="colab-header-bar">
+        <div class="colab-header-title">
+          <h2>
+            <i class="fa-solid fa-users icon" aria-hidden="true"></i>
+            <span>Colaboradores cadastrados</span>
+          </h2>
+          <span class="menu-badge" id="badgeColab">0</span>
+        </div>
+
+        <div class="colab-toolbar" id="colabMainToolbar">
+          <!-- Grupo 1: Cadastro -->
+          <div class="toolbar-group">
+            <button type="button" class="btn sm" id="btnAbrirModalColab" title="Cadastrar um novo colaborador">
+              <i class="fa-solid fa-user-plus icon icon-sm" aria-hidden="true"></i>
+              <span>Novo colaborador</span>
+            </button>
+          </div>
+
+          <span class="toolbar-divider" aria-hidden="true"></span>
+
+          <!-- Grupo 2: Planilha e Manutenção -->
+          <div class="toolbar-group">
+            <button type="button" class="btn excel sm" id="btnAbrirModalImportar" title="Carregar colaboradores de uma planilha Excel">
+              <i class="fa-solid fa-file-arrow-up icon icon-sm" aria-hidden="true"></i>
+              <span>Carregar Excel</span>
+            </button>
+            <button type="button" class="btn excel sm" id="btnExportarExcel" title="Baixar lista de colaboradores em Excel (.xlsx)">
+              <i class="fa-solid fa-file-excel icon icon-sm" aria-hidden="true"></i>
+              <span>Baixar Excel</span>
+            </button>
+            <button type="button" class="btn danger sm hidden" id="btnLimparTodosColab" title="Excluir todos os colaboradores da lista">
+              <i class="fa-solid fa-trash-can icon icon-sm" aria-hidden="true"></i>
+              <span>Limpar lista</span>
+            </button>
+          </div>
+
+          <span class="toolbar-divider" id="dividerImagem" aria-hidden="true"></span>
+
+          <!-- Grupo 3: Ativar Modo de Seleção para Imagem -->
+          <div class="toolbar-group">
+            <button type="button" class="btn orange sm" id="btnAtivarSelecaoImagem">
+              <i class="fa-solid fa-square-check icon icon-sm" aria-hidden="true"></i>
+              <span>Selecionar para gerar imagem</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra Contextual de Seleção (visível apenas no modo de seleção) -->
+      <div id="selectionToolbar" class="selection-toolbar hidden" role="region" aria-label="Controles de seleção para imagem">
+        <div class="selection-status">
+          <i class="fa-solid fa-list-check icon" aria-hidden="true"></i>
+          <span id="selectionCountText">0 selecionado(s)</span>
+        </div>
+        <div class="selection-actions">
+          <button type="button" class="btn secondary sm" id="btnSelecionarTodos">
+            <i class="fa-solid fa-check-double icon icon-sm" aria-hidden="true"></i>
+            <span>Selecionar todos</span>
           </button>
-          <button type="button" class="btn excel sm" id="btnAbrirModalImportar" title="Carregar colaboradores de uma planilha Excel">
-            <i class="fa-solid fa-file-arrow-up icon icon-sm" aria-hidden="true"></i>
-            <span>Carregar Excel</span>
+          <button type="button" class="btn secondary sm" id="btnLimparSelecao" disabled>
+            <i class="fa-solid fa-eraser icon icon-sm" aria-hidden="true"></i>
+            <span>Limpar seleção</span>
           </button>
-          <button type="button" class="btn excel sm" id="btnExportarExcel" title="Baixar lista de colaboradores em Excel (.xlsx)">
-            <i class="fa-solid fa-file-excel icon icon-sm" aria-hidden="true"></i>
-            <span>Baixar Excel</span>
-          </button>
-          <button type="button" class="btn danger sm hidden" id="btnLimparTodosColab">
-            <i class="fa-solid fa-trash-can icon icon-sm" aria-hidden="true"></i>
-            <span>Limpar lista</span>
-          </button>
-          <button type="button" class="btn orange sm" id="btnIrParaImagem">
-            <span>Gerar imagem</span>
-            <i class="fa-solid fa-arrow-right icon icon-sm" aria-hidden="true"></i>
+          <button type="button" class="btn danger sm" id="btnCancelarSelecao">
+            <i class="fa-solid fa-xmark icon icon-sm" aria-hidden="true"></i>
+            <span>Cancelar</span>
           </button>
         </div>
       </div>
 
+      <!-- Filtros -->
       <div class="row">
         <div>
           <label for="buscaColab" style="margin-top:0">Buscar colaborador</label>
           <div class="input-with-icon">
             <i class="fa-solid fa-magnifying-glass icon icon-sm field-icon" aria-hidden="true"></i>
-            <input type="search" id="buscaColab" placeholder="Filtrar por nome ou CPF...">
+            <input type="search" id="buscaColab" placeholder="Filtrar por nome, CPF ou PIX...">
           </div>
         </div>
         <div>
@@ -1407,88 +1391,62 @@
       </div>
 
       <div id="emptyColabBox" class="callout-info" style="margin-top:16px">
-        Nenhum colaborador cadastrado ainda. Clique em "Adicionar novo colaborador" ou "Carregar Excel" acima para começar.
+        Nenhum colaborador cadastrado ainda. Clique em "Novo colaborador" ou "Carregar Excel" acima para começar.
       </div>
 
       <div id="listaColabGrupos" class="role-groups-container hidden"></div>
-    </div>
-  </section>
 
-  <!-- =========================================================
-       ABA 2: GERAR IMAGEM (SEM ADIÇÃO DE NOVOS CAMPOS)
-       ========================================================= -->
-  <section id="view-gerar" class="grid-2 hidden">
-    <div class="panel">
-      <h2>
-        <i class="fa-solid fa-sliders icon" aria-hidden="true"></i>
-        <span>Configurações da imagem</span>
-      </h2>
-
-      <label for="titulo">Título principal</label>
-      <input type="text" id="titulo" value="ESCALA - SEGUNDA-FEIRA">
-
-      <h3>
-        <i class="fa-solid fa-square-check icon icon-sm" aria-hidden="true"></i>
-        <span>Selecionar colaboradores para a escala</span>
-      </h3>
-      <p class="help" style="margin-top:0">Marque abaixo os colaboradores cadastrados que irão compor esta escala.</p>
-
-      <div class="row" style="margin-top:8px">
-        <div class="input-with-icon">
-          <i class="fa-solid fa-magnifying-glass icon icon-sm field-icon" aria-hidden="true"></i>
-          <input type="search" id="buscaEscala" placeholder="Buscar na lista...">
-        </div>
-        <select id="filtroFuncaoEscala">
-          <option value="">Todas as funções</option>
-        </select>
-      </div>
-
-      <div class="actions" style="margin-top:10px">
-        <button type="button" class="btn secondary sm" id="btnSelecionarTodos">
-          <i class="fa-solid fa-check-double icon icon-sm" aria-hidden="true"></i>
-          <span>Selecionar todos</span>
-        </button>
-        <button type="button" class="btn secondary sm" id="btnLimparSelecao">
-          <i class="fa-solid fa-xmark icon icon-sm" aria-hidden="true"></i>
-          <span>Limpar seleção</span>
+      <!-- Rodapé do Card com o Botão Gerar Imagem -->
+      <div id="colabCardFooter" class="colab-card-footer hidden">
+        <span class="colab-card-footer-hint">
+          <i class="fa-solid fa-circle-info icon icon-sm" aria-hidden="true"></i>
+          <span>Marque os colaboradores desejados na lista acima para liberar a geração da imagem.</span>
+        </span>
+        <button type="button" class="btn orange" id="btnAbrirModalGerarImagem" disabled>
+          <i class="fa-solid fa-image icon icon-sm" aria-hidden="true"></i>
+          <span>Gerar imagem</span>
+          <span class="menu-badge" style="background:rgba(0,0,0,0.28)" id="badgeGerarImagem">0</span>
         </button>
       </div>
-
-      <div id="avisoSemColabGerar" class="callout-info hidden" style="margin-top:12px">
-        Você ainda não possui colaboradores cadastrados.<br>
-        <button type="button" class="btn orange sm" id="btnVoltarParaColab" style="margin-top:8px">
-          <i class="fa-solid fa-user-plus icon icon-sm" aria-hidden="true"></i>
-          <span>Cadastrar ou carregar colaboradores</span>
-        </button>
-      </div>
-
-      <div id="listaSelecaoEscala" class="select-list"></div>
-
-      <div class="actions">
-        <button type="button" class="btn secondary" id="gerar">
-          <i class="fa-solid fa-arrows-rotate icon icon-sm" aria-hidden="true"></i>
-          <span>Atualizar prévia</span>
-        </button>
-      </div>
-      <p class="help" id="status" aria-live="polite">A prévia é atualizada automaticamente ao selecionar colaboradores.</p>
-    </div>
-
-    <div class="panel" id="previewWrap">
-      <div class="preview-head">
-        <h2>
-          <i class="fa-solid fa-eye icon" aria-hidden="true"></i>
-          <span>Pré-visualização</span>
-        </h2>
-        <button type="button" class="btn orange" id="baixarTopo">
-          <i class="fa-solid fa-download icon icon-sm" aria-hidden="true"></i>
-          <span>Baixar PNG</span>
-        </button>
-      </div>
-      <canvas id="canvas" width="1400" height="500"></canvas>
-      <p class="help">A imagem é baixada em alta resolução no formato PNG.</p>
     </div>
   </section>
 </main>
+
+<!-- Modal Popup: Prévia e Salvamento da Imagem -->
+<div id="gerarImagemModalBackdrop" class="import-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="gerarImagemModalTitle">
+  <div class="import-modal" style="max-width: 860px;">
+    <div class="import-modal-header">
+      <h3 id="gerarImagemModalTitle">
+        <i class="fa-solid fa-image icon" aria-hidden="true"></i>
+        <span>Prévia da imagem da escala</span>
+      </h3>
+      <button type="button" class="import-modal-close" id="btnFecharModalGerarImagem" title="Fechar" aria-label="Fechar prévia da imagem">
+        <i class="fa-solid fa-xmark icon icon-sm" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <div class="import-modal-body">
+      <label for="titulo" style="margin-top:0">Título na imagem *</label>
+      <input type="text" id="titulo" placeholder="Ex: ESCALA - SEGUNDA-FEIRA">
+      <p class="help">Este título aparece no topo da imagem e será usado como nome do arquivo PNG ao salvar.</p>
+
+      <div class="preview-canvas-wrap">
+        <canvas id="canvas" width="1400" height="500"></canvas>
+      </div>
+    </div>
+
+    <div class="import-modal-footer">
+      <button type="button" class="btn secondary" id="btnCancelarModalGerarImagem">
+        <i class="fa-solid fa-xmark icon icon-sm" aria-hidden="true"></i>
+        <span>Fechar</span>
+      </button>
+      <button type="button" class="btn orange" id="btnSalvarImagemPng">
+        <i class="fa-solid fa-download icon icon-sm" aria-hidden="true"></i>
+        <span>Salvar imagem</span>
+      </button>
+    </div>
+  </div>
+</div>
 
 <!-- Modal de Cadastrar / Editar Empresa (Apenas Nome) -->
 <div id="empresaModalBackdrop" class="import-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="formEmpresaTitulo">
@@ -1764,7 +1722,8 @@
 
   const state = {
     empresas: [],
-    empresaAtivaId: null
+    empresaAtivaId: null,
+    isSelectionMode: false
   };
 
   function createEmptyCompany(nome) {
@@ -1822,7 +1781,7 @@
             nome: emp.nome || 'Empresa',
             funcoes: Array.isArray(emp.funcoes) ? emp.funcoes : [],
             colaboradores: Array.isArray(emp.colaboradores) ? emp.colaboradores : [],
-            selecionados: Array.isArray(emp.selecionados) ? emp.selecionados : [],
+            selecionados: [],
             config: {
               titulo: (emp.config && emp.config.titulo) || `${(emp.nome || 'ESCALA').toUpperCase()} | ESCALA - SEGUNDA-FEIRA`
             },
@@ -1835,7 +1794,7 @@
           const migrated = createEmptyCompany('Empresa Padrão');
           migrated.funcoes = Array.isArray(record.funcoes) ? record.funcoes : [];
           migrated.colaboradores = Array.isArray(record.colaboradores) ? record.colaboradores : [];
-          migrated.selecionados = Array.isArray(record.selecionados) ? record.selecionados : [];
+          migrated.selecionados = [];
           if (record.config && record.config.titulo) {
             migrated.config.titulo = record.config.titulo;
           }
@@ -1853,9 +1812,12 @@
   async function saveState() {
     const emp = getActiveEmpresa();
     if (emp) {
-      emp.config = {
-        titulo: $('titulo').value
-      };
+      const currentTitle = $('titulo').value;
+      if (currentTitle !== undefined) {
+        emp.config = {
+          titulo: currentTitle
+        };
+      }
     }
     try {
       const db = await openDB();
@@ -1918,7 +1880,6 @@
     return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
   }
 
-  // Aplicação automática das máscaras ao digitar CPF e Telefone
   $('colabDoc').addEventListener('input', e => {
     e.target.value = formatCPF(e.target.value);
   });
@@ -1971,14 +1932,24 @@
     const emp = getActiveEmpresa();
     if (!emp) {
       $('badgeColab').textContent = '0';
-      $('badgeEscala').textContent = '0';
+      $('badgeGerarImagem').textContent = '0';
+      $('selectionCountText').textContent = '0 selecionado(s)';
+      $('btnLimparSelecao').disabled = true;
+      $('btnAbrirModalGerarImagem').disabled = true;
       return;
     }
+
     $('badgeColab').textContent = emp.colaboradores.length;
-    const validSelected = emp.selecionados.filter(id =>
+
+    emp.selecionados = emp.selecionados.filter(id =>
       emp.colaboradores.some(c => c.id === id)
     );
-    $('badgeEscala').textContent = validSelected.length;
+    const count = emp.selecionados.length;
+
+    $('badgeGerarImagem').textContent = count;
+    $('selectionCountText').textContent = `${count} selecionado(s)`;
+    $('btnLimparSelecao').disabled = count === 0;
+    $('btnAbrirModalGerarImagem').disabled = count === 0;
   }
 
   function copyTextToClipboard(text) {
@@ -1998,15 +1969,15 @@
   }
 
   // =========================================================
-  // NAVEGAÇÃO: TELA DE EMPRESAS E ABAS DA EMPRESA ATIVA
+  // NAVEGAÇÃO: TELA DE EMPRESAS E LISTA DA EMPRESA ATIVA
   // =========================================================
   function showCompaniesScreen() {
     state.empresaAtivaId = null;
+    state.isSelectionMode = false;
+    $('btnVoltarEmpresas').classList.remove('hidden');
     $('view-empresas').classList.remove('hidden');
     $('view-colaboradores').classList.add('hidden');
-    $('view-gerar').classList.add('hidden');
     $('activeCompanyBar').classList.add('hidden');
-    $('companyMainMenu').classList.add('hidden');
     $('headerSubtitle').textContent = 'Selecione ou cadastre uma empresa para gerenciar colaboradores e gerar escalas.';
     renderEmpresas();
   }
@@ -2016,46 +1987,115 @@
     if (!emp) return;
 
     state.empresaAtivaId = emp.id;
-    $('activeCompanyName').textContent = emp.nome;
-    $('headerSubtitle').textContent = 'Cadastre ou importe sua lista de colaboradores e gere a imagem da escala pronta para compartilhar.';
-    $('activeCompanyBar').classList.remove('hidden');
-    $('companyMainMenu').classList.remove('hidden');
-    $('view-empresas').classList.add('hidden');
+    state.isSelectionMode = false;
+    emp.selecionados = [];
 
-    $('titulo').value = emp.config.titulo || `${emp.nome.toUpperCase()} | ESCALA - SEGUNDA-FEIRA`;
+    $('activeCompanyName').textContent = emp.nome;
+    $('headerSubtitle').textContent = 'Gerencie sua lista de colaboradores, selecione os integrantes e gere a imagem da escala.';
+    $('activeCompanyBar').classList.remove('hidden');
+    $('btnVoltarEmpresas').classList.remove('hidden');
+    $('view-empresas').classList.add('hidden');
+    $('view-colaboradores').classList.remove('hidden');
+
+    $('titulo').value = (emp.config && emp.config.titulo) || `${emp.nome.toUpperCase()} | ESCALA - SEGUNDA-FEIRA`;
     $('buscaColab').value = '';
     $('filtroFuncaoColab').value = '';
-    $('buscaEscala').value = '';
-    $('filtroFuncaoEscala').value = '';
 
     renderFuncoes();
     renderColaboradores();
-    switchTab('colaboradores');
-  }
-
-  function switchTab(tab) {
-    if (!getActiveEmpresa()) {
-      showCompaniesScreen();
-      return;
-    }
-    const isColab = tab === 'colaboradores';
-    $('view-empresas').classList.add('hidden');
-    $('view-colaboradores').classList.toggle('hidden', !isColab);
-    $('view-gerar').classList.toggle('hidden', isColab);
-    $('btnMenuColab').classList.toggle('active', isColab);
-    $('btnMenuGerar').classList.toggle('active', !isColab);
-
-    if (!isColab) {
-      renderEscalaSelection();
-      renderCanvas();
-    }
   }
 
   $('btnVoltarEmpresas').onclick = showCompaniesScreen;
-  $('btnMenuColab').onclick = () => switchTab('colaboradores');
-  $('btnMenuGerar').onclick = () => switchTab('gerar');
-  $('btnIrParaImagem').onclick = () => switchTab('gerar');
-  $('btnVoltarParaColab').onclick = () => switchTab('colaboradores');
+
+  // =========================================================
+  // MODO DE SELEÇÃO PARA GERAR IMAGEM NA PRÓPRIA LISTA
+  // =========================================================
+  function enterSelectionMode() {
+    const emp = getActiveEmpresa();
+    if (!emp) return;
+
+    if (emp.colaboradores.length === 0) {
+      showAlertBox('Lista vazia', 'Cadastre ou carregue colaboradores antes de selecionar para gerar a imagem.');
+      return;
+    }
+
+    state.isSelectionMode = true;
+    emp.selecionados = [];
+    renderColaboradores();
+  }
+
+  function exitSelectionMode() {
+    const emp = getActiveEmpresa();
+    state.isSelectionMode = false;
+    if (emp) {
+      emp.selecionados = [];
+    }
+    renderColaboradores();
+  }
+
+  $('btnAtivarSelecaoImagem').onclick = enterSelectionMode;
+  $('btnCancelarSelecao').onclick = exitSelectionMode;
+
+  $('btnSelecionarTodos').onclick = () => {
+    const emp = getActiveEmpresa();
+    if (!emp) return;
+
+    const query = $('buscaColab').value.trim().toLowerCase();
+    const filterFn = $('filtroFuncaoColab').value;
+
+    emp.colaboradores.forEach(c => {
+      const matchFn = !filterFn || c.funcao === filterFn;
+      const matchQuery = !query ||
+        c.nome.toLowerCase().includes(query) ||
+        c.documento.toLowerCase().includes(query) ||
+        c.telefone.toLowerCase().includes(query) ||
+        (c.pix && c.pix.toLowerCase().includes(query));
+      if (matchFn && matchQuery && !emp.selecionados.includes(c.id)) {
+        emp.selecionados.push(c.id);
+      }
+    });
+    renderColaboradores();
+  };
+
+  $('btnLimparSelecao').onclick = () => {
+    const emp = getActiveEmpresa();
+    if (!emp) return;
+
+    emp.selecionados = [];
+    renderColaboradores();
+  };
+
+  // =========================================================
+  // POPUP DE PRÉVIA E SALVAMENTO DA IMAGEM
+  // =========================================================
+  function openGerarImagemModal() {
+    const emp = getActiveEmpresa();
+    if (!emp) return;
+
+    if (emp.selecionados.length === 0) {
+      showToast('Selecione pelo menos um colaborador na lista.');
+      return;
+    }
+
+    $('titulo').value = (emp.config && emp.config.titulo) || `${emp.nome.toUpperCase()} | ESCALA - SEGUNDA-FEIRA`;
+    $('gerarImagemModalBackdrop').classList.remove('hidden');
+    renderCanvas();
+    setTimeout(() => $('titulo').focus(), 40);
+  }
+
+  function closeGerarImagemModal() {
+    $('gerarImagemModalBackdrop').classList.add('hidden');
+  }
+
+  $('btnAbrirModalGerarImagem').onclick = openGerarImagemModal;
+  $('btnFecharModalGerarImagem').onclick = closeGerarImagemModal;
+  $('btnCancelarModalGerarImagem').onclick = closeGerarImagemModal;
+
+  $('gerarImagemModalBackdrop').addEventListener('click', e => {
+    if (e.target === $('gerarImagemModalBackdrop')) {
+      closeGerarImagemModal();
+    }
+  });
 
   // =========================================================
   // GERENCIAMENTO DE EMPRESAS (TELA INICIAL - APENAS NOME)
@@ -2161,6 +2201,7 @@
       card.setAttribute('aria-label', `Abrir lista da empresa ${emp.nome}`);
 
       const qtdColab = emp.colaboradores.length;
+      const subText = qtdColab === 1 ? '1 colaborador cadastrado' : `${qtdColab} colaboradores cadastrados`;
 
       card.innerHTML = `
         <div class="company-card-top">
@@ -2168,7 +2209,7 @@
             <div class="company-avatar">${ICONS.building}</div>
             <div style="min-width:0">
               <h3 class="company-card-name">${escapeHtml(emp.nome)}</h3>
-              <p class="company-card-sub">Clique para abrir a lista</p>
+              <p class="company-card-sub">${subText}</p>
             </div>
           </div>
           <div class="table-actions-group">
@@ -2299,20 +2340,18 @@
       ...emp.colaboradores.map(c => c.funcao).filter(Boolean)
     ])];
 
-    ['filtroFuncaoColab', 'filtroFuncaoEscala'].forEach(selectId => {
-      const sel = $(selectId);
-      const prev = sel.value;
-      sel.innerHTML = '<option value="">Todas as funções</option>';
-      allRoleNames.forEach(fn => {
-        const opt = document.createElement('option');
-        opt.value = fn;
-        opt.textContent = fn;
-        sel.appendChild(opt);
-      });
-      if (prev && allRoleNames.includes(prev)) {
-        sel.value = prev;
-      }
+    const sel = $('filtroFuncaoColab');
+    const prev = sel.value;
+    sel.innerHTML = '<option value="">Todas as funções</option>';
+    allRoleNames.forEach(fn => {
+      const opt = document.createElement('option');
+      opt.value = fn;
+      opt.textContent = fn;
+      sel.appendChild(opt);
     });
+    if (prev && allRoleNames.includes(prev)) {
+      sel.value = prev;
+    }
   }
 
   function openFuncoesModal() {
@@ -2371,7 +2410,7 @@
   });
 
   // =========================================================
-  // CADASTRO, EDIÇÃO E LISTAGEM DE COLABORADORES (MODAL)
+  // CADASTRO, EDIÇÃO E LISTAGEM DE COLABORADORES
   // =========================================================
   function resetColabForm() {
     const emp = getActiveEmpresa();
@@ -2530,15 +2569,41 @@
     return groups;
   }
 
+  function toggleColabSelection(colabId, checked) {
+    const emp = getActiveEmpresa();
+    if (!emp) return;
+
+    if (checked) {
+      if (!emp.selecionados.includes(colabId)) {
+        emp.selecionados.push(colabId);
+      }
+    } else {
+      emp.selecionados = emp.selecionados.filter(id => id !== colabId);
+    }
+    renderColaboradores();
+  }
+
   function renderColaboradores() {
     const emp = getActiveEmpresa();
     if (!emp) return;
 
     const query = $('buscaColab').value.trim().toLowerCase();
     const filterFn = $('filtroFuncaoColab').value;
-
     const total = emp.colaboradores.length;
+    const selecting = state.isSelectionMode && total > 0;
+
+    if (total === 0 && state.isSelectionMode) {
+      state.isSelectionMode = false;
+    }
+
+    // Oculta os demais botões quando entrar no modo de seleção
+    $('colabMainToolbar').classList.toggle('hidden', selecting);
+    $('btnVoltarEmpresas').classList.toggle('hidden', selecting);
     $('btnLimparTodosColab').classList.toggle('hidden', total === 0);
+    $('btnAtivarSelecaoImagem').classList.toggle('hidden', selecting || total === 0);
+    $('dividerImagem').classList.toggle('hidden', selecting || total === 0);
+    $('selectionToolbar').classList.toggle('hidden', !selecting);
+    $('colabCardFooter').classList.toggle('hidden', !selecting);
 
     const filtered = emp.colaboradores.filter(c => {
       const matchFn = !filterFn || c.funcao === filterFn;
@@ -2554,7 +2619,7 @@
     const groupsContainer = $('listaColabGrupos');
 
     if (total === 0) {
-      emptyBox.textContent = 'Nenhum colaborador cadastrado ainda. Clique em "Adicionar novo colaborador" ou "Carregar Excel" acima para começar.';
+      emptyBox.textContent = 'Nenhum colaborador cadastrado ainda. Clique em "Novo colaborador" ou "Carregar Excel" acima para começar.';
       emptyBox.classList.remove('hidden');
       groupsContainer.classList.add('hidden');
       updateBadges();
@@ -2583,23 +2648,43 @@
         ? '1 colaborador'
         : `${group.items.length} colaboradores`;
 
+      const allGroupSelected = selecting && group.items.every(c => emp.selecionados.includes(c.id));
+      const groupSelectBtnHtml = selecting
+        ? `<button type="button" class="btn-group-select" data-action="toggle-group">
+             <i class="fa-solid ${allGroupSelected ? 'fa-square-minus' : 'fa-square-check'} icon icon-sm" aria-hidden="true"></i>
+             <span>${allGroupSelected ? 'Desmarcar grupo' : 'Marcar grupo'}</span>
+           </button>`
+        : '';
+
+      const selectThHtml = selecting
+        ? `<th style="width:46px; text-align:center">Sel.</th>`
+        : '';
+
+      const actionsThHtml = selecting
+        ? ''
+        : `<th style="width:96px; text-align:center">Ações</th>`;
+
       card.innerHTML = `
         <div class="role-group-header">
           <div class="role-group-title">
             ${ICONS.tag}
             <span>${escapeHtml(group.funcao)}</span>
           </div>
-          <span class="role-group-count">${qtdLabel}</span>
+          <div class="role-group-header-right">
+            ${groupSelectBtnHtml}
+            <span class="role-group-count">${qtdLabel}</span>
+          </div>
         </div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
+                ${selectThHtml}
                 <th>Nome</th>
                 <th style="width:155px">CPF</th>
                 <th style="width:160px">Telefone</th>
                 <th style="width:210px">PIX</th>
-                <th style="width:96px; text-align:center">Ações</th>
+                ${actionsThHtml}
               </tr>
             </thead>
             <tbody></tbody>
@@ -2607,49 +2692,95 @@
         </div>
       `;
 
+      const toggleGroupBtn = card.querySelector('[data-action="toggle-group"]');
+      if (toggleGroupBtn) {
+        toggleGroupBtn.onclick = () => {
+          if (allGroupSelected) {
+            const idsToRemove = new Set(group.items.map(c => c.id));
+            emp.selecionados = emp.selecionados.filter(id => !idsToRemove.has(id));
+          } else {
+            group.items.forEach(c => {
+              if (!emp.selecionados.includes(c.id)) {
+                emp.selecionados.push(c.id);
+              }
+            });
+          }
+          renderColaboradores();
+        };
+      }
+
       const tbody = card.querySelector('tbody');
 
       group.items.forEach(colab => {
+        const isSelected = selecting && emp.selecionados.includes(colab.id);
         const pixVal = (colab.pix || '').trim();
         const pixCellHtml = pixVal
           ? `<div class="pix-cell-wrap"><span class="pix-text" title="${escapeHtml(pixVal)}">${escapeHtml(pixVal)}</span><button type="button" class="btn-copy-pix" data-action="copy-pix" title="Copiar chave PIX" aria-label="Copiar chave PIX de ${escapeHtml(colab.nome)}">${ICONS.copy}</button></div>`
           : '—';
 
+        const selectTdHtml = selecting
+          ? `<td style="text-align:center">
+               <input type="checkbox" class="row-checkbox" ${isSelected ? 'checked' : ''} aria-label="Selecionar ${escapeHtml(colab.nome)}">
+             </td>`
+          : '';
+
+        const actionsTdHtml = selecting
+          ? ''
+          : `<td style="text-align:center">
+               <div class="table-actions-group">
+                 <button type="button" class="btn-icon edit" data-action="edit" title="Editar colaborador" aria-label="Editar ${escapeHtml(colab.nome)}">
+                   ${ICONS.edit}
+                 </button>
+                 <button type="button" class="btn-icon danger" data-action="delete" title="Excluir colaborador" aria-label="Excluir ${escapeHtml(colab.nome)}">
+                   ${ICONS.trash}
+                 </button>
+               </div>
+             </td>`;
+
         const tr = document.createElement('tr');
+        if (selecting) {
+          tr.classList.add('selectable-row');
+          if (isSelected) tr.classList.add('row-selected');
+        }
+
         tr.innerHTML = `
+          ${selectTdHtml}
           <td><strong>${escapeHtml(colab.nome)}</strong></td>
           <td>${escapeHtml(colab.documento || '—')}</td>
           <td>${escapeHtml(colab.telefone || '—')}</td>
           <td>${pixCellHtml}</td>
-          <td style="text-align:center">
-            <div class="table-actions-group">
-              <button type="button" class="btn-icon edit" data-action="edit" title="Editar colaborador" aria-label="Editar ${escapeHtml(colab.nome)}">
-                ${ICONS.edit}
-              </button>
-              <button type="button" class="btn-icon danger" data-action="delete" title="Excluir colaborador" aria-label="Excluir ${escapeHtml(colab.nome)}">
-                ${ICONS.trash}
-              </button>
-            </div>
-          </td>
+          ${actionsTdHtml}
         `;
 
         const copyBtn = tr.querySelector('[data-action="copy-pix"]');
         if (copyBtn) {
-          copyBtn.onclick = () => copyTextToClipboard(pixVal);
+          copyBtn.onclick = e => {
+            e.stopPropagation();
+            copyTextToClipboard(pixVal);
+          };
         }
 
-        tr.querySelector('[data-action="edit"]').onclick = () => startEditColab(colab);
+        if (selecting) {
+          const chk = tr.querySelector('.row-checkbox');
+          chk.addEventListener('click', e => e.stopPropagation());
+          chk.addEventListener('change', () => toggleColabSelection(colab.id, chk.checked));
+          tr.addEventListener('click', () => {
+            toggleColabSelection(colab.id, !isSelected);
+          });
+        } else {
+          tr.querySelector('[data-action="edit"]').onclick = () => startEditColab(colab);
 
-        tr.querySelector('[data-action="delete"]').onclick = async () => {
-          emp.colaboradores = emp.colaboradores.filter(item => item.id !== colab.id);
-          emp.selecionados = emp.selecionados.filter(id => id !== colab.id);
-          if ($('editColabId').value === colab.id) {
-            resetColabForm();
-          }
-          await saveState();
-          renderColaboradores();
-          showToast(`Colaborador "${colab.nome}" excluído.`);
-        };
+          tr.querySelector('[data-action="delete"]').onclick = async () => {
+            emp.colaboradores = emp.colaboradores.filter(item => item.id !== colab.id);
+            emp.selecionados = emp.selecionados.filter(id => id !== colab.id);
+            if ($('editColabId').value === colab.id) {
+              resetColabForm();
+            }
+            await saveState();
+            renderColaboradores();
+            showToast(`Colaborador "${colab.nome}" excluído.`);
+          };
+        }
 
         tbody.appendChild(tr);
       });
@@ -2675,6 +2806,7 @@
         onConfirm: async () => {
           emp.colaboradores = [];
           emp.selecionados = [];
+          state.isSelectionMode = false;
           resetColabForm();
           await saveState();
           renderColaboradores();
@@ -3064,142 +3196,6 @@
   };
 
   // =========================================================
-  // ABA 2: SELEÇÃO E GERAÇÃO DA IMAGEM
-  // =========================================================
-  function toggleColabSelection(colabId, checked) {
-    const emp = getActiveEmpresa();
-    if (!emp) return;
-
-    if (checked) {
-      if (!emp.selecionados.includes(colabId)) {
-        emp.selecionados.push(colabId);
-      }
-    } else {
-      emp.selecionados = emp.selecionados.filter(id => id !== colabId);
-    }
-    saveState();
-    renderEscalaSelection();
-    renderCanvas();
-  }
-
-  function renderEscalaSelection() {
-    const emp = getActiveEmpresa();
-    if (!emp) return;
-
-    const query = $('buscaEscala').value.trim().toLowerCase();
-    const filterFn = $('filtroFuncaoEscala').value;
-    const hasColab = emp.colaboradores.length > 0;
-
-    $('avisoSemColabGerar').classList.toggle('hidden', hasColab);
-
-    const listWrap = $('listaSelecaoEscala');
-    listWrap.innerHTML = '';
-
-    const filtered = emp.colaboradores.filter(c => {
-      const matchFn = !filterFn || c.funcao === filterFn;
-      const matchQuery = !query ||
-        c.nome.toLowerCase().includes(query) ||
-        c.documento.toLowerCase().includes(query) ||
-        (c.pix && c.pix.toLowerCase().includes(query));
-      return matchFn && matchQuery;
-    });
-
-    const groupedSelection = groupCollaboratorsByRole(filtered);
-
-    groupedSelection.forEach(group => {
-      const allGroupSelected = group.items.every(c => emp.selecionados.includes(c.id));
-      const selectedInGroupCount = group.items.filter(c => emp.selecionados.includes(c.id)).length;
-
-      const groupHeader = document.createElement('div');
-      groupHeader.className = 'select-group-header';
-      groupHeader.innerHTML = `
-        <span style="display:inline-flex;align-items:center;gap:6px">
-          ${ICONS.tag}
-          <span>${escapeHtml(group.funcao)}</span>
-          <span style="color:var(--muted);font-weight:600">(${selectedInGroupCount}/${group.items.length})</span>
-        </span>
-        <button type="button" class="select-group-toggle">
-          ${allGroupSelected ? 'Desmarcar grupo' : 'Marcar grupo'}
-        </button>
-      `;
-
-      groupHeader.querySelector('button').onclick = () => {
-        if (allGroupSelected) {
-          const idsToRemove = new Set(group.items.map(c => c.id));
-          emp.selecionados = emp.selecionados.filter(id => !idsToRemove.has(id));
-        } else {
-          group.items.forEach(c => {
-            if (!emp.selecionados.includes(c.id)) {
-              emp.selecionados.push(c.id);
-            }
-          });
-        }
-        saveState();
-        renderEscalaSelection();
-        renderCanvas();
-      };
-
-      listWrap.appendChild(groupHeader);
-
-      group.items.forEach(colab => {
-        const isChecked = emp.selecionados.includes(colab.id);
-        const pixMeta = colab.pix ? ` • PIX: ${escapeHtml(colab.pix)}` : '';
-        const item = document.createElement('label');
-        item.className = 'select-item' + (isChecked ? ' checked' : '');
-        item.innerHTML = `
-          <div class="select-item-left">
-            <input type="checkbox" ${isChecked ? 'checked' : ''}>
-            <div class="select-item-info">
-              <div class="select-item-name">${escapeHtml(colab.nome)}</div>
-              <div class="select-item-meta">${escapeHtml(colab.documento || 'Sem CPF')} • ${escapeHtml(colab.telefone || 'Sem telefone')}${pixMeta}</div>
-            </div>
-          </div>
-          <span class="role-tag">${escapeHtml(colab.funcao)}</span>
-        `;
-
-        const checkbox = item.querySelector('input[type="checkbox"]');
-        checkbox.addEventListener('change', () => toggleColabSelection(colab.id, checkbox.checked));
-        listWrap.appendChild(item);
-      });
-    });
-  }
-
-  $('buscaEscala').addEventListener('input', renderEscalaSelection);
-  $('filtroFuncaoEscala').addEventListener('change', renderEscalaSelection);
-
-  $('btnSelecionarTodos').onclick = () => {
-    const emp = getActiveEmpresa();
-    if (!emp) return;
-
-    const query = $('buscaEscala').value.trim().toLowerCase();
-    const filterFn = $('filtroFuncaoEscala').value;
-
-    emp.colaboradores.forEach(c => {
-      const matchFn = !filterFn || c.funcao === filterFn;
-      const matchQuery = !query ||
-        c.nome.toLowerCase().includes(query) ||
-        c.documento.toLowerCase().includes(query) ||
-        (c.pix && c.pix.toLowerCase().includes(query));
-      if (matchFn && matchQuery && !emp.selecionados.includes(c.id)) {
-        emp.selecionados.push(c.id);
-      }
-    });
-    saveState();
-    renderEscalaSelection();
-    renderCanvas();
-  };
-
-  $('btnLimparSelecao').onclick = () => {
-    const emp = getActiveEmpresa();
-    if (!emp) return;
-
-    emp.selecionados = [];
-    saveState();
-    renderEscalaSelection();
-    renderCanvas();
-  };
-
-  // =========================================================
   // RENDERIZAÇÃO DO CANVAS EM ALTA RESOLUÇÃO
   // =========================================================
   const canvas = $('canvas');
@@ -3225,7 +3221,6 @@
     const headerH = 66;
     let xx = x;
 
-    // Cabeçalho da tabela
     ctx.font = 'bold 22px Inter, Arial, sans-serif';
     headers.forEach((h, i) => {
       const cw = colWidths[i];
@@ -3239,7 +3234,6 @@
       xx += cw;
     });
 
-    // Linhas da tabela
     rows.forEach((r, ri) => {
       const yy = y + headerH + ri * rowH;
       xx = x;
@@ -3287,7 +3281,6 @@
     const totalW = widths.reduce((a, b) => a + b, 0);
     const W = totalW + margin * 2;
 
-    // Agrupa por função mantendo a ordem de aparição
     const groupsMap = new Map();
     selectedColabs.forEach(c => {
       const fn = c.funcao || 'Geral';
@@ -3315,11 +3308,9 @@
     canvas.width = W;
     canvas.height = H;
 
-    // Fundo branco
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(0, 0, W, H);
 
-    // Barra de Título Principal
     roundRect(margin, margin, totalW, titleH, 16, corTopo);
     ctx.fillStyle = '#ffffff';
     ctx.font = 'bold 38px Inter, Arial, sans-serif';
@@ -3337,26 +3328,15 @@
 
     if (groups.length === 0) {
       const emptyRow = [['—', 'Nenhum colaborador selecionado', '—', '—', '—']];
-      drawTableBlock(
-        emptyRow,
-        tableHeaders,
-        margin,
-        y,
-        rowH,
-        widths,
-        corTabela
-      );
-      $('status').textContent = 'Selecione colaboradores na lista acima para visualizar a escala.';
+      drawTableBlock(emptyRow, tableHeaders, margin, y, rowH, widths, corTabela);
       return;
     }
 
     if (!separateByRole) {
       const rows = buildRows(groups[0].items);
       drawTableBlock(rows, tableHeaders, margin, y, rowH, widths, corTabela);
-      $('status').textContent = `Prévia atualizada: ${selectedColabs.length} colaborador(es) (${groups[0].funcao}).`;
     } else {
       groups.forEach((group, idx) => {
-        // Banner de título do bloco da função
         roundRect(margin, y, totalW, sectionBannerH, 12, corTopo);
         ctx.fillStyle = '#ffffff';
         ctx.font = 'bold 26px Inter, Arial, sans-serif';
@@ -3364,39 +3344,45 @@
         ctx.fillText(fitText(bannerText, totalW - 44, 'bold 26px Inter, Arial, sans-serif'), margin + 22, y + 38);
 
         y += sectionBannerH + 6;
-
         const rows = buildRows(group.items);
-
         y = drawTableBlock(rows, tableHeaders, margin, y, rowH, widths, corTabela);
 
         if (idx < groups.length - 1) {
           y += blockGap;
         }
       });
-
-      $('status').textContent = `Prévia atualizada: ${selectedColabs.length} colaborador(es) divididos em ${groups.length} blocos de função.`;
     }
   }
 
-  function downloadPNG() {
-    const emp = getActiveEmpresa();
-    renderCanvas();
-    const a = document.createElement('a');
-    const safeSlug = emp
-      ? (emp.nome.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'escala')
-      : 'escala';
-    a.download = `escala-${safeSlug}.png`;
-    a.href = canvas.toDataURL('image/png');
-    a.click();
-    showToast('Imagem PNG baixada com sucesso!');
+  function sanitizeFileName(raw) {
+    const cleaned = String(raw ?? '')
+      .replace(/[\\/:*?"<>|]+/g, '-')
+      .replace(/\s+/g, ' ')
+      .trim();
+    return cleaned || 'escala';
   }
 
-  $('gerar').onclick = () => {
-    renderCanvas();
-    showToast('Prévia atualizada!');
-  };
+  function downloadPNG() {
+    const rawTitle = $('titulo').value.trim();
+    if (!rawTitle) {
+      showToast('Informe o título na imagem antes de salvar.');
+      $('titulo').focus();
+      return;
+    }
 
-  $('baixarTopo').onclick = downloadPNG;
+    renderCanvas();
+    const fileName = sanitizeFileName(rawTitle);
+    const a = document.createElement('a');
+    a.download = `${fileName}.png`;
+    a.href = canvas.toDataURL('image/png');
+    a.click();
+
+    closeGerarImagemModal();
+    exitSelectionMode();
+    showToast(`Imagem "${fileName}.png" salva com sucesso!`);
+  }
+
+  $('btnSalvarImagemPng').onclick = downloadPNG;
 
   $('titulo').addEventListener('input', () => {
     saveState();
